@@ -29,3 +29,20 @@ Tracks each skeptical buyer simulation round: persona, scores (clarity, trust, v
   - Replaced `00:00 UTC` with `5:30 AM IST` and explained plainly what the free tier handles for a 160–500 member gym.
   - Replaced `"Sample Member A/B/C"` with realistic Indian sample names (`Rahul S. (Sample)`, etc.) and replaced dashed wireframe review boxes with one clean honest Founding Pilot notice.
   - Added real product gaps to `FUTURE_WORK.md` (not hidden).
+
+---
+
+## Round 2 — Busy Tier-2 Gym Owner (~320 members, dedicated ladies batch, wants Auto + Online)
+
+- **Need:** Stop chasing 25+ renewals/day manually. Wants automatic WhatsApp reminders + Razorpay online payment links so office-goers & ladies batch members pay in 2 taps. Worried about Razorpay KYC rejection, real monthly bills (Meta + SIM + Razorpay GST), WhatsApp number safety, ladies-batch privacy, and printable 5% GST tax invoices.
+- **Scores:** Clarity **7/10** · Trust **5/10** · Visual Appeal **6/10** · Product Fit **6/10**
+- **Verdict:** **NO BUY** *(requires all 4 scores ≥ 8/10)*
+- **What caused the lost sale:**
+  1. **P0 — Blank `.reveal` trap on `products.html` & deep-link jump:** `screenshots/r1/desktop-products.png` showed blank cream space below Sheet/Core because `.reveal` kept `Auto`, `Online`, and the comparison matrix at `opacity: 0` until scrolled! `End`-key scroll & `?plan=online#walkthrough` hit the same friction.
+  2. **P0 — Code-vs-copy accuracy bug caught:** Our site previously said *"trainer sees zero ₹ amounts"*, **but `pukkadesk-app/src/worker.js:2068` actually SELECTs `phone` and `balance_due` for `trainer` role AND has NO batch/gender scoping for Ladies-Only batches!** Fixed copy immediately and logged the real code gap in `FUTURE_WORK.md`.
+  3. **P0 — Missing worked monthly bill for 320 members:** Unit rates alone forced owners to do math. Added worked example (Meta ~₹68–₹115/mo + SIM ~₹150–₹250/mo + Razorpay ~₹5,192/mo if 50% of ~₹4.4L fees use online links!).
+  4. **P0 — Missing cap overflow & gross/net settlement truth:** Verified in code that Auto reminder #61+ stops at `maxBatch = 30` per tick (60/day) and waits for manual send or next day; Razorpay logs gross `payRow.amount` (no convenience-fee pass-through toggle or net fee column).
+  5. **P1 — Unanswered KYC & WhatsApp number tradeoff:** Added explicit explanation of keeping existing WA number vs separate SIM, Razorpay/Meta readiness checklist, Cloudflare `$5/mo` upgrade option, and honest `[FILL IN BEFORE LAUNCH]` markers for setup GST, support SLA, and KYC-rejection refund policy (never invented!).
+  6. **P1 — Real product gaps (logged in `FUTURE_WORK.md`):** No printable 5% GST invoice, no batch/gender scoping for trainers (`balance_due`/`phone` exposed to trainer), no member OTP/PIN for status lookup, no >60/day reminder queue, no Razorpay gross/net/convenience-fee toggle, no guided CRM form for the 5 policy pages.
+  7. **P2 — Polish:** Added interactive seat-booking in Ladies Batch demo tab, consistent member counts across copy, and kept all 4 product links in sub-page nav bars with `aria-current="page"`.
+- **Fixes applied in Round 2 commit:** Removed `opacity: 0` trap on `.reveal`, fixed trainer privacy copy to match `worker.js:2068`, added 320-member worked cost math + cap-overflow/SIM-tradeoff/KYC-readiness guides, mentioned `10+ day absent` dashboard SQL list, made Ladies Batch demo interactive, restored active plan links in sub-page navs, and updated `FUTURE_WORK.md` + `pukkadesk-app/README.md`.

@@ -348,7 +348,7 @@
                 </tbody>
               </table>
             </div>
-            <p class="demo-note">Tap check-in or scan a QR card on the phone. Note: automated comeback ("win-back") campaigns start OFF until turned on during setup.</p>
+            <p class="demo-note">Tap check-in or scan a QR card on the phone. The dashboard also computes a <strong>10+ day absent</strong> follow-up list automatically (promotional comeback campaigns stay OFF until enabled).</p>
           </div>
 
           <div class="demo-panel hidden" data-demo-panel="reminders" role="tabpanel">
@@ -398,12 +398,18 @@ Reminders band karne ke liye STOP reply karein.</div>
                   <tr><th>Batch</th><th>Timing</th><th>Trainer</th><th>Seats</th><th>Type</th></tr>
                 </thead>
                 <tbody>
-                  <tr><td>Ladies-Only Strength</td><td>11:00 AM – 12:30 PM</td><td>Coach Ananya (Sample)</td><td>14 / 20</td><td><span class="status-chip chip-ok">Ladies Only</span></td></tr>
+                  <tr>
+                    <td>Ladies-Only Strength</td>
+                    <td>11:00 AM – 12:30 PM</td>
+                    <td>Coach Ananya (Sample)</td>
+                    <td id="demoLadiesSeats">14 / 20</td>
+                    <td><button class="demo-action-btn" type="button" id="demoBookSeatBtn">+ Book 1 Seat (6 left)</button></td>
+                  </tr>
                   <tr><td>Morning General</td><td>07:00 AM – 08:00 AM</td><td>Coach Vikram (Sample)</td><td>18 / 18</td><td><span class="status-chip chip-warn">Full</span></td></tr>
                 </tbody>
               </table>
             </div>
-            <p class="demo-note">Organizes general, ladies-only, PT slots, and group batches with automatic seat limits.</p>
+            <p class="demo-note">Tracks general, ladies-only, PT slots, and group batches with automatic seat limits. <em>Honest limit:</em> no gender/batch trainer access lock yet (all trainers can view the basic member list).</p>
           </div>
 
           <div class="demo-panel hidden" data-demo-panel="roles" role="tabpanel">
@@ -416,7 +422,7 @@ Reminders band karne ke liye STOP reply karein.</div>
                   <tr><td><strong>Owner</strong></td><td>Full access: settings, staff accounts, backups, member removal</td><td>—</td></tr>
                   <tr><td><strong>Manager</strong></td><td>Members, fees, UPI approve, classes, leads, reports (if ON)</td><td>Full backups, CSV export, settings, staff logins</td></tr>
                   <tr><td><strong>Receptionist</strong></td><td>Add member, take cash/udhaar, check-in, bookings, reminders</td><td>UPI approve, CSV export, backups, delete, UPI ID edit</td></tr>
-                  <tr><td><strong>Trainer</strong></td><td>Check-in attendance, class bookings, workout notes</td><td>All rupee (₹) figures, exports, settings</td></tr>
+                  <tr><td><strong>Trainer</strong></td><td>Check-in attendance, class bookings, workout notes</td><td>Exports, settings, payment approvals (<em>note: current code still returns phone &amp; pending balance due — batch scoping is future work</em>)</td></tr>
                 </tbody>
               </table>
             </div>
@@ -474,8 +480,17 @@ Reminders band karne ke liye STOP reply karein.</div>
           </table>
         </div>
         <p class="text-sm muted mt-2">
-          *<strong>What the free private cloud tier covers (checked Dec 29, 2026):</strong> easily handles normal daily check-ins, fee entries, and reminders for a 160–500 member gym without monthly rent. If the daily free quota ever maxes out, queries pause until <strong>5:30 AM IST</strong> the next morning.
+          *<strong>What the free private cloud tier covers (checked Dec 29, 2026):</strong> easily handles normal daily check-ins, fee entries, and reminders for up to ~500 members without monthly rent. If the daily free quota ever maxes out, queries pause until <strong>5:30 AM IST</strong> the next morning (an optional <strong>$5/mo</strong> paid Cloudflare plan lifts that limit if a busy gym ever needs it). Setup fee GST status, support SLA &amp; KYC-rejection refund policy: <strong>[FILL IN BEFORE LAUNCH]</strong>.
         </p>
+
+        <div class="callout callout-amber mt-3">
+          <strong>Worked Monthly Estimate — 320-Member Gym on Online (Illustrative Math Only):</strong><br />
+          • Cloud hosting: <strong>₹0/mo</strong> (inside free tier)<br />
+          • Meta Utility msgs (~500–850 reminder/receipt msgs/mo × ₹0.1357 incl. GST): <strong>~₹68–₹115/mo</strong> (add ~₹100–₹200/mo only if sending Marketing offers)<br />
+          • Separate SIM recharge (keeps normal WhatsApp app untouched): <strong>~₹150–₹250/mo</strong><br />
+          • Razorpay online fee (example: if 50% of ~₹4.4L fees = ₹2.2L/mo use online links × 2.36%): <strong>~₹5,192/mo</strong> — <em>₹0 on Cash &amp; Soundbox Direct UPI!</em><br />
+          <small>The app records the <strong>gross</strong> plan amount (e.g. ₹1,500) with no convenience-fee pass-through toggle yet.</small>
+        </div>
 
         <details class="tech-drawer reveal">
           <summary>For tech / developer check: exact official limits &amp; rate-card notes</summary>

@@ -12,14 +12,20 @@ Items below are **verified missing features** or **owner-supplied placeholders**
 6. **Biometric / fingerprint gate integration** — not built in any folder.
 7. **PukkaDesk Sheet limits** — no duplicate-UTR guard, no *udhaar* (part-payment) ledger, no Cash vs UPI drawer tally, no staff role locks, no automatic webhook bot, and Apps Script sidebars work only in desktop/laptop browsers (not the Android Sheets mobile app).
 8. **Automated offsite backup scheduling** — backups in `pukkadesk-app` are currently manual owner downloads (plus Cloudflare D1 Free 7-day Time Travel).
-9. **Default-ON "Absent 14+ Days" follow-up list** — `pukkadesk-app` logs check-in timestamps, but the Win-Back campaigns tab is OFF by default (`flag_winback_campaigns=0`).
+9. **Default-ON "Absent 14+ Days" / Win-Back campaigns** — `pukkadesk-app` dashboard SQL computes a 10+ day absent list automatically, but the Win-Back campaigns tab is OFF by default (`flag_winback_campaigns=0`).
 10. **Public printable receipt / slip** — currently plain-text `receipt_text` only (no PDF/print-formatted slip or GST tax invoice).
+11. **Trainer role privacy & Ladies-Batch scoping** — `pukkadesk-app/src/worker.js:2068` currently returns `phone` AND `balance_due` (pending rupee amount) to `trainer` logins, with no batch/gender scoping to keep male trainers out of Ladies-Only batch member lists.
+12. **Auto reminder >60/day overflow queue** — `sendDueRemindersBatch` stops at 30 sends per cron tick (60/day across 10:00 & 10:15 AM IST); reminder #61+ waits for manual send or next day (and can miss exact `daysLeft` offsets on peak days).
+13. **Razorpay net-settlement / convenience-fee ledger** — webhook records gross plan price (`payRow.amount`), not net after 2.36% gateway fee, and has no pass-through convenience-fee option.
+14. **Guided CRM form for the 5 legal policy pages** — currently owners/devs must manually edit `[PLACEHOLDER]` text in `public/*.html` instead of filling a Settings form.
+15. **Real app UI screenshots** — showcase site currently uses synthetic HTML previews; add real screenshots from an Android Chrome run once a clean demo deployment is live.
 
 ## Legal & Business Placeholders (You Must Fill In Before Launch)
 
 ### Sales site (`pukkadesk`)
 - Official WhatsApp business number for walkthrough requests (currently `[FILL IN BEFORE LAUNCH]` in `index.html`).
-- Real founding pilot gym testimonial, approved gym name/city, and audited result (3 open placeholder slots in `index.html`).
+- Business identity, city, support hours, setup-fee GST status (inclusive or +18% GST), post-setup support SLA, and Razorpay KYC-rejection refund/fallback policy (`[FILL IN BEFORE LAUNCH]`).
+- Real founding pilot gym testimonial, approved gym name/city, and audited result (once pilot gyms approve them).
 
 ### `pukkadesk-app/public/*.html` (all 5 draft policy pages)
 - `[LEGAL BUSINESS NAME]`, `[BRAND / GYM NAME]`

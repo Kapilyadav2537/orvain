@@ -1505,14 +1505,8 @@ input[type="range"] {
   color: var(--muted);
 }
 
-/* Scroll Reveal Motion (fast & safe on anchor jumps) */
+/* Always visible by default — never trap cards invisible on slow phones or full-page loads */
 .reveal {
-  opacity: 0;
-  transform: translateY(10px);
-  transition: opacity 0.25s ease, transform 0.25s ease;
-}
-
-.reveal.is-visible {
   opacity: 1;
   transform: none;
 }

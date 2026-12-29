@@ -52,43 +52,6 @@
 
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
-
-    var revealEls = document.querySelectorAll('.reveal');
-    if (!revealEls.length) return;
-    // Immediately reveal elements if user jumped to a hash anchor or prefers reduced motion
-    var hasHash = Boolean(window.location.hash && window.location.hash.length > 1);
-    if (hasHash) {
-      revealEls.forEach(function (el) {
-        el.classList.add('is-visible');
-      });
-      return;
-    }
-    if ('IntersectionObserver' in window) {
-      var observer = new IntersectionObserver(
-        function (entries) {
-          entries.forEach(function (entry) {
-            if (entry.isIntersecting) {
-              entry.target.classList.add('is-visible');
-              observer.unobserve(entry.target);
-            }
-          });
-        },
-        { threshold: 0.04, rootMargin: '0px 0px -10px 0px' }
-      );
-      revealEls.forEach(function (el) {
-        observer.observe(el);
-      });
-      // Safety net so nothing ever stays invisible on slow mobile scrolling
-      setTimeout(function () {
-        revealEls.forEach(function (el) {
-          el.classList.add('is-visible');
-        });
-      }, 900);
-    } else {
-      revealEls.forEach(function (el) {
-        el.classList.add('is-visible');
-      });
-    }
   }
 
   function initHeroPhone() {
@@ -169,6 +132,26 @@
         }
       });
     });
+
+    // Interactive Ladies Batch seat booking preview
+    var bookBtn = document.getElementById('demoBookSeatBtn');
+    var seatEl = document.getElementById('demoLadiesSeats');
+    if (bookBtn && seatEl) {
+      var booked = 14;
+      var cap = 20;
+      bookBtn.addEventListener('click', function () {
+        if (booked >= cap) return;
+        booked += 1;
+        seatEl.textContent = booked + ' / ' + cap;
+        if (booked >= cap) {
+          bookBtn.textContent = 'Batch Full (Capped)';
+          bookBtn.disabled = true;
+          bookBtn.classList.add('demo-action-warn');
+        } else {
+          bookBtn.textContent = '+ Book 1 Seat (' + (cap - booked) + ' left)';
+        }
+      });
+    }
   }
 
   function initCalculator() {
