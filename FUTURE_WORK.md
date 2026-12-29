@@ -23,7 +23,7 @@ Items below are **verified missing features** or **owner-supplied placeholders**
 ## Legal & Business Placeholders (You Must Fill In Before Launch)
 
 ### Sales site (`pukkadesk`)
-- Official WhatsApp business number for walkthrough requests (currently `[FILL IN BEFORE LAUNCH]` in `index.html`).
+- Walkthrough WhatsApp number supplied: `+91 9013167252` (`wa.me/919013167252` in `app.js`). Confirm the amount of the first-three-client testimonial discount in each quote before payment; no amount was supplied for the site.
 - Business identity, city, support hours, setup-fee GST status (inclusive or +18% GST), post-setup support SLA, and Razorpay KYC-rejection refund/fallback policy (`[FILL IN BEFORE LAUNCH]`).
 - Real founding pilot gym testimonial, approved gym name/city, and audited result (once pilot gyms approve them).
 

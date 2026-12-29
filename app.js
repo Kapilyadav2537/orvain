@@ -206,6 +206,7 @@
   }
 
   function initQuoteBuilder() {
+    var whatsappNumber = '919013167252';
     var form = document.getElementById('quoteForm');
     var qOwner = document.getElementById('qOwner');
     var qGym = document.getElementById('qGym');
@@ -213,7 +214,6 @@
     var qMembers = document.getElementById('qMembers');
     var qPlan = document.getElementById('qPlan');
     var preview = document.getElementById('quotePreview');
-    var status = document.getElementById('copyStatus');
     var resetBtn = document.getElementById('resetQuoteBtn');
     if (!form || !preview || !qPlan) return;
 
@@ -253,7 +253,7 @@
         'Active Members (approx): ' + members,
         'Plan to see: ' + plan,
         '',
-        'Please confirm: one-time cost, recurring third-party costs (if any), and what setup I need to do.'
+        'Please confirm: one-time cost, recurring third-party costs (if any), what setup I need to do, and whether one of the first three testimonial discount slots is still available.'
       ].join('\n');
     }
 
@@ -261,27 +261,9 @@
       preview.textContent = buildMessage();
     }
 
-    function fallbackCopy(text) {
-      var ta = document.createElement('textarea');
-      ta.value = text;
-      ta.setAttribute('readonly', '');
-      ta.className = 'sr-only';
-      document.body.appendChild(ta);
-      ta.select();
-      var ok = false;
-      try {
-        ok = document.execCommand('copy');
-      } catch (err) {
-        ok = false;
-      }
-      document.body.removeChild(ta);
-      return ok;
-    }
-
     [qOwner, qGym, qCity, qMembers, qPlan].forEach(function (el) {
       el.addEventListener('input', function () {
         refreshPreview();
-        if (status) status.textContent = '';
       });
       el.addEventListener('change', refreshPreview);
     });
@@ -290,21 +272,7 @@
       e.preventDefault();
       var msg = buildMessage();
       refreshPreview();
-      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
-        navigator.clipboard.writeText(msg).then(function () {
-          if (status) status.textContent = 'Copied! Paste this in WhatsApp to request your walkthrough.';
-        }).catch(function () {
-          if (status) {
-            status.textContent = fallbackCopy(msg)
-              ? 'Copied! Paste this in WhatsApp to request your walkthrough.'
-              : 'Please select and copy the message preview manually.';
-          }
-        });
-      } else if (status) {
-        status.textContent = fallbackCopy(msg)
-          ? 'Copied! Paste this in WhatsApp to request your walkthrough.'
-          : 'Please select and copy the message preview manually.';
-      }
+      window.location.assign('https://wa.me/' + whatsappNumber + '?text=' + encodeURIComponent(msg));
     });
 
     if (resetBtn) {
@@ -315,7 +283,6 @@
         qMembers.value = '160';
         qPlan.value = 'PukkaDesk App — Core (₹5,999 once)';
         refreshPreview();
-        if (status) status.textContent = 'Fields cleared.';
       });
     }
 
