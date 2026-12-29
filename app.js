@@ -206,7 +206,8 @@
   }
 
   function initQuoteBuilder() {
-    var whatsappNumber = '919013167252';
+    var whatsappNumber = (window.PUKKA_OWNER && window.PUKKA_OWNER.whatsapp) || '919013167252';
+    var waLink = document.getElementById('waLink');
     var form = document.getElementById('quoteForm');
     var qOwner = document.getElementById('qOwner');
     var qGym = document.getElementById('qGym');
@@ -258,7 +259,9 @@
     }
 
     function refreshPreview() {
-      preview.textContent = buildMessage();
+      var msg = buildMessage();
+      preview.textContent = msg;
+      if (waLink) waLink.href = 'https://wa.me/' + whatsappNumber + '?text=' + encodeURIComponent(msg);
     }
 
     [qOwner, qGym, qCity, qMembers, qPlan].forEach(function (el) {
@@ -270,9 +273,7 @@
 
     form.addEventListener('submit', function (e) {
       e.preventDefault();
-      var msg = buildMessage();
-      refreshPreview();
-      window.location.assign('https://wa.me/' + whatsappNumber + '?text=' + encodeURIComponent(msg));
+      if (waLink) waLink.click();
     });
 
     if (resetBtn) {
@@ -289,6 +290,17 @@
     refreshPreview();
   }
 
+  function initOwnerDetails() {
+    var owner = window.PUKKA_OWNER || {};
+    document.querySelectorAll('[data-owner]').forEach(function (el) {
+      var key = el.getAttribute('data-owner');
+      var val = owner[key];
+      if (!val) return;
+      el.textContent = key === 'whatsapp' ? '+' + val.slice(0, 2) + ' ' + val.slice(2) : val;
+    });
+  }
+
+  initOwnerDetails();
   initHeaderAndNav();
   initHeroPhone();
   initDemoTabs();

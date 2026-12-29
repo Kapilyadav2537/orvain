@@ -667,14 +667,14 @@ Reminders band karne ke liye STOP reply karein.</div>
                 <option value="PukkaDesk App — Online (₹8,999 once)" data-plan-key="online">App — Online (₹8,999 once · +Meta &amp; Razorpay)</option>
               </select>
             </div>
-            <button class="btn btn-primary btn-block" type="submit">Open WhatsApp Walkthrough Chat</button>
+            <a class="btn btn-primary btn-block" id="waLink" href="https://wa.me/919013167252?text=Namaste%21%20Mujhe%20PukkaDesk%20ka%20WhatsApp%20walkthrough%20dekhna%20hai.">Open WhatsApp Walkthrough Chat</a>
           </form>
 
           <div class="quote-box reveal">
             <span class="eyebrow eyebrow-dark">Message ready for WhatsApp</span>
             <pre class="quote-preview" id="quotePreview"></pre>
             <button class="btn btn-outline btn-block" id="resetQuoteBtn" type="button">Reset</button>
-            <p class="demo-note">Walkthrough WhatsApp: <strong>+91 9013167252</strong>. Review the message, then press Send in WhatsApp. Showcase site only — no checkout or tracking scripts.</p>
+            <p class="demo-note">Walkthrough WhatsApp: <strong data-owner="whatsapp">+91 9013167252</strong>. Review the message, then press Send in WhatsApp. Showcase site only — no checkout or tracking scripts.</p>
           </div>
         </div>
       </div>
@@ -686,7 +686,7 @@ Reminders band karne ke liye STOP reply karein.</div>
       <div class="footer-grid">
         <div>
           <p><strong>PukkaDesk</strong> — Simple, owner-owned gym fees &amp; renewals desk for local Indian gyms.</p>
-          <p class="mt-1">Legal/owner name: <strong>[LEGAL/OWNER NAME — FILL IN BEFORE LAUNCH]</strong> · City: <strong>[CITY — FILL IN BEFORE LAUNCH]</strong> · Support: <strong>[SUPPORT EMAIL — FILL IN BEFORE LAUNCH]</strong> · Hours: <strong>[SUPPORT HOURS — FILL IN BEFORE LAUNCH]</strong> · GSTIN/status: <strong>[GSTIN OR NOT REGISTERED — FILL IN BEFORE LAUNCH]</strong> · Refund terms: <strong>[REFUND TERMS — FILL IN BEFORE LAUNCH]</strong>.</p>
+          <p class="mt-1">Legal/owner name: <strong data-owner="name">[LEGAL/OWNER NAME — FILL IN BEFORE LAUNCH]</strong> · City: <strong data-owner="city">[CITY — FILL IN BEFORE LAUNCH]</strong> · Support: <strong data-owner="email">[SUPPORT EMAIL — FILL IN BEFORE LAUNCH]</strong> · Hours: <strong data-owner="hours">[SUPPORT HOURS — FILL IN BEFORE LAUNCH]</strong> · GSTIN/status: <strong data-owner="gstin">[GSTIN OR NOT REGISTERED — FILL IN BEFORE LAUNCH]</strong> · Refund terms: <strong data-owner="refund">[REFUND TERMS — FILL IN BEFORE LAUNCH]</strong>.</p>
         </div>
         <div>
           <p><strong>Products</strong></p>
@@ -714,6 +714,7 @@ Reminders band karne ke liye STOP reply karein.</div>
     <a class="btn btn-primary btn-sm" href="#walkthrough">WhatsApp Demo</a>
   </div>
 
+  <script src="./owner.js"></script>
   <script src="./app.js"></script>
 </body>
 </html>
