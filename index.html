@@ -3,838 +3,661 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>PukkaDesk — Full Gym. Steady Renewals. Your Own Cash Desk.</title>
-  <meta name="description" content="Owner-owned gym desk, Direct UPI (0% fee), Hinglish WhatsApp renewal reminders, and optional add-ons built for local Indian gyms." />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23111312' stroke='%23b88938' stroke-width='3'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23b88938' font-family='Georgia,serif' font-size='36' font-weight='700'%3EP%3C/text%3E%3C/svg%3E" />
+  <title>PukkaDesk — Gym Fees &amp; Renewals Desk on Your Phone (India)</title>
+  <meta name="description" content="Built for local Indian gyms (50–500 members). Track fees, udhaar, Direct UPI checks, and WhatsApp reminders from your Android phone — with zero monthly software rent options." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d1f1b' stroke='%23c57d16' stroke-width='3'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23f3c97c' font-family='Georgia,serif' font-size='36' font-weight='700'%3EP%3C/text%3E%3C/svg%3E" />
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
   <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
   <header class="site-header" id="siteHeader">
     <div class="container nav-wrap">
-      <a class="brand" href="#top">
+      <a class="brand" href="./index.html">
         <span class="brand-mark" aria-hidden="true">P</span>
         <span>PukkaDesk</span>
+        <span class="brand-sub">For Local Indian Gyms</span>
       </a>
-      <nav class="nav-links" aria-label="Primary">
-        <a href="#before-after">Before / After</a>
-        <a href="#architecture">How You Own It</a>
-        <a href="#demo">Live Demo Desk</a>
-        <a href="#calculator">Calculator</a>
-        <a href="#pricing">Pricing</a>
+
+      <nav class="nav-desktop" aria-label="Primary">
+        <a href="./index.html" aria-current="page">Home</a>
+        <a href="./products.html">All Products</a>
+        <a href="#demo">Demo</a>
+        <a href="#costs">Real Costs</a>
+        <a href="#ownership">Data &amp; Backup</a>
         <a href="#faq">FAQ</a>
       </nav>
-      <a class="btn btn-dark btn-sm" href="#quote">Book 10-Min Walkthrough</a>
+
+      <a class="btn btn-primary btn-sm nav-cta-desktop" href="#walkthrough">WhatsApp Walkthrough</a>
+      <button class="menu-toggle" type="button" id="menuToggle" aria-expanded="false" aria-controls="mobileDrawer">Menu</button>
     </div>
+
+    <nav class="mobile-drawer container" id="mobileDrawer" aria-label="Mobile menu">
+      <a href="./index.html">Home</a>
+      <a href="./products.html">All Products</a>
+      <a class="drawer-sub" href="./products/sheet.html">→ Sheet Starter (₹1,999 once)</a>
+      <a class="drawer-sub" href="./products/core.html">→ App: Core (₹5,999 once)</a>
+      <a class="drawer-sub" href="./products/auto.html">→ App: Auto (₹7,999 once)</a>
+      <a class="drawer-sub" href="./products/online.html">→ App: Online (₹8,999 once)</a>
+      <a href="#demo">Try Demo Desk</a>
+      <a href="#costs">One-Time vs Recurring Costs</a>
+      <a href="#ownership">Data &amp; Backup</a>
+      <a href="#faq">Honest FAQ</a>
+      <a href="#walkthrough">Request WhatsApp Walkthrough</a>
+    </nav>
   </header>
 
-  <main id="top">
-    <!-- Hero -->
+  <main id="main">
+    <!-- 5-Second Hero -->
     <section class="hero">
-      <div class="hero-bg-art" aria-hidden="true">
-        <svg class="hero-grid-svg" viewBox="0 0 1200 700" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <pattern id="ledgerGrid" width="48" height="48" patternUnits="userSpaceOnUse">
-              <path d="M 48 0 L 0 0 0 48" stroke="rgba(184,137,56,0.11)" stroke-width="1"/>
-            </pattern>
-            <radialGradient id="heroGlow" cx="72%" cy="32%" r="55%">
-              <stop offset="0%" stop-color="rgba(12,107,77,0.16)"/>
-              <stop offset="55%" stop-color="rgba(184,137,56,0.08)"/>
-              <stop offset="100%" stop-color="rgba(246,241,231,0)"/>
-            </radialGradient>
-          </defs>
-          <rect width="1200" height="700" fill="url(#ledgerGrid)"/>
-          <rect width="1200" height="700" fill="url(#heroGlow)"/>
-        </svg>
-      </div>
-
       <div class="container hero-grid">
         <div class="hero-copy">
-          <span class="eyebrow hero-stagger">Built for independent Indian gyms</span>
-          <h1 class="hero-stagger">Keep your gym full, your hisaab <em>pukka</em>, and your evenings free.</h1>
-          <p class="hero-sub hero-stagger">
-            You built your gym to help people get strong and build a business you are proud of — not to chase overdue fees at 9 PM, argue over UPI screenshots, or pay ₹20,000+ every year in software rent. PukkaDesk sits inside your own Google or Cloudflare Free account so every rupee collected lands straight with you.
+          <span class="eyebrow">For Indian Gyms · 50–500 Members</span>
+          <h1>Stop chasing fees, fake UPI screenshots, and <em>gayab</em> members.</h1>
+          <p class="hero-sub">
+            Replace the blue paper register with one simple phone desk — member expiry, <strong>udhaar</strong> (balance due), Soundbox UPI checks, and Hinglish WhatsApp reminders inside an account <strong>you own</strong>.
           </p>
-          <div class="hero-actions hero-stagger">
-            <a class="btn btn-primary btn-shimmer" href="#calculator">See My Real Numbers</a>
-            <a class="btn btn-outline" href="#demo">Try Live Desk Demo</a>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#walkthrough">Request WhatsApp Walkthrough</a>
+            <a class="btn btn-outline" href="./products.html">See All Products</a>
           </div>
-          <ul class="hero-notes hero-stagger">
-            <li><span class="note-dot"></span>Direct UPI &amp; cash (0% fee)</li>
-            <li><span class="note-dot"></span>One-time setup, ₹0/mo infra option</li>
-            <li><span class="note-dot"></span>You own your accounts &amp; member data</li>
-            <li><span class="note-dot"></span>Respectful Hinglish / Hindi / English WhatsApp</li>
+          <ul class="hero-proof-line">
+            <li><span class="dot"></span>Daily use on Android phone Chrome</li>
+            <li><span class="dot"></span>0% fee on Cash &amp; Soundbox UPI</li>
+            <li><span class="dot"></span>₹0/month rent option</li>
           </ul>
         </div>
 
-        <div class="hero-visual hero-stagger">
-          <!-- Floating Soundbox SVG Badge -->
-          <div class="float-badge float-soundbox" aria-hidden="true">
-            <div class="soundbox-waves">
-              <span></span><span></span><span></span>
-            </div>
-            <div>
-              <small>Direct UPI Soundbox</small>
-              <strong>₹1,499 Verified · 0% Fee</strong>
-            </div>
-          </div>
-
-          <aside class="hero-ledger" aria-label="Ownership summary">
-            <div class="ledger-seal" aria-hidden="true">
-              <svg viewBox="0 0 100 100" class="seal-spin">
-                <defs>
-                  <path id="sealPath" d="M 50,50 m -36,0 a 36,36 0 1,1 72,0 a 36,36 0 1,1 -72,0"/>
-                </defs>
-                <circle cx="50" cy="50" r="46" fill="none" stroke="rgba(184,137,56,0.35)" stroke-width="1" stroke-dasharray="3 3"/>
-                <text fill="#e8c37d" font-size="8.2" font-weight="700" letter-spacing="2.2">
-                  <textPath href="#sealPath">OWNER OWNED • 0% UPI FEE • ZERO RENT • </textPath>
-                </text>
-              </svg>
-              <span class="seal-center">₹0<small>/mo</small></span>
-            </div>
-
-            <span class="eyebrow eyebrow-dark">Straight Talk · Zero Rent Trap</span>
-            <h2>One desk you own outright — instead of renting your own member list.</h2>
-            <ul class="ledger-list">
-              <li><span>Core setup (best value)</span><strong>₹5,999 once</strong></li>
-              <li><span>Hosting inside your account</span><strong>₹0 / month</strong></li>
-              <li><span>Direct UPI / cash fee</span><strong>0% forever</strong></li>
-              <li><span>Starter data migration</span><strong>First 150 rows free</strong></li>
-              <li><span>WhatsApp approach</span><strong>Anti-ban only</strong></li>
-            </ul>
-            <div class="ledger-footer-bar">
-              <span class="pulse-dot"></span>
-              <span>Runs inside your Google / Cloudflare account</span>
-            </div>
-          </aside>
-
-          <!-- Floating WhatsApp Bubble -->
-          <div class="float-badge float-wa" aria-hidden="true">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
-              <path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Z" fill="#0c6b4d" stroke="#e3f0ea" stroke-width="1.5"/>
-              <path d="M9.2 8.7c-.2-.4-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.2-.9.9-.9 2.1s.9 2.4 1 2.6c.1.2 1.8 2.8 4.4 3.8 2.2.9 2.6.7 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2-.1-.1-.3-.2-.7-.4l-1.5-.7c-.2-.1-.4-.1-.6.1-.2.2-.7.8-.8 1-.1.2-.3.2-.6.1-.3-.1-1.1-.4-2.1-1.3-.8-.7-1.3-1.5-1.4-1.8-.2-.3 0-.4.1-.6l.4-.4c.1-.1.2-.3.3-.5.1-.2 0-.3 0-.5l-.7-1.7Z" fill="#fff"/>
-            </svg>
-            <div>
-              <small>Hinglish Reminder · 10:00 AM</small>
-              <strong>"Aapka plan 3 din mein expire..."</strong>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Trust Strip -->
-    <section class="trust-strip" aria-label="Key guarantees">
-      <div class="container trust-grid">
-        <div class="trust-item reveal">
-          <span class="trust-num">0%</span>
-          <span class="trust-label">Commission on Direct UPI &amp; Cash</span>
-        </div>
-        <div class="trust-item reveal">
-          <span class="trust-num">₹0/mo</span>
-          <span class="trust-label">Mandatory software rent on Sheet &amp; Core</span>
-        </div>
-        <div class="trust-item reveal">
-          <span class="trust-num">150</span>
-          <span class="trust-label">Messy Excel/diary rows migrated free</span>
-        </div>
-        <div class="trust-item reveal">
-          <span class="trust-num">100%</span>
-          <span class="trust-label">Data &amp; account ownership in your name</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- Before / After Story -->
-    <section class="section section-paper" id="before-after">
-      <div class="container">
-        <div class="section-head reveal">
-          <span class="eyebrow eyebrow-brass">One Ordinary Day at the Desk</span>
-          <h2>Same gym. Same members. Two completely different evenings.</h2>
-          <p>The difference is rarely willpower. It is whether your front desk depends on memory and torn register pages, or one calm system everyone follows.</p>
-        </div>
-
-        <div class="ba-grid">
-          <article class="ba-card ba-before reveal">
-            <div class="ba-card-head">
-              <div>
-                <span class="eyebrow eyebrow-brass">Before · Register &amp; Memory</span>
-                <h3>Busy all day, drained by 9 PM</h3>
+        <div class="phone-stage">
+          <div class="phone-frame" aria-label="Interactive phone preview with made-up sample data">
+            <div class="phone-notch" aria-hidden="true"></div>
+            <div class="phone-screen">
+              <div class="phone-head">
+                <strong>IronPulse Gym · Today</strong>
+                <span class="sample-tag">Made-up sample</span>
               </div>
-              <svg class="ba-art" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-                <rect x="12" y="10" width="36" height="44" rx="5" fill="#f7e6e3" stroke="#9b3a2b" stroke-width="2"/>
-                <path d="M20 22h20M20 30h14M20 38h18" stroke="#9b3a2b" stroke-width="2" stroke-linecap="round"/>
-                <path d="M40 16l10-6v12l-10-6Z" fill="#9b3a2b" opacity="0.2"/>
-                <circle cx="46" cy="46" r="10" fill="#fff" stroke="#9b3a2b" stroke-width="2"/>
-                <path d="M43 43l6 6M49 43l-6 6" stroke="#9b3a2b" stroke-width="2" stroke-linecap="round"/>
-              </svg>
-            </div>
-            <ul class="ba-timeline">
-              <li><span class="ba-time">6:45 AM</span><span>Morning rush hits. Regulars walk past the desk saying <em>"bhaiya kal de dunga"</em> — nobody wants an awkward fight in front of other members.</span></li>
-              <li><span class="ba-time">11:30 AM</span><span>A member pays half cash, sends half to a trainer's personal UPI. Someone promises to note the balance in the blue diary later.</span></li>
-              <li><span class="ba-time">6:15 PM</span><span>Two old regulars have not shown up in 12 days. Nobody notices until their month quietly ends.</span></li>
-              <li><span class="ba-time">9:00 PM</span><span>Drawer is short by ₹1,400. You scroll through personal WhatsApp chats chasing late fees while dinner goes cold.</span></li>
-            </ul>
-          </article>
-
-          <article class="ba-card ba-after reveal">
-            <div class="ba-card-head">
-              <div>
-                <span class="eyebrow">After · PukkaDesk</span>
-                <h3>Calm desk, clear cash, evenings back</h3>
+              <div class="phone-kpis">
+                <div class="mini-kpi is-good">
+                  <span>Direct UPI (0% fee)</span>
+                  <strong id="heroUpiVal">₹3,999</strong>
+                </div>
+                <div class="mini-kpi is-warn">
+                  <span>Pending Check</span>
+                  <strong id="heroPendingVal">1</strong>
+                </div>
               </div>
-              <svg class="ba-art" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-                <rect x="10" y="12" width="44" height="40" rx="7" fill="#e3f0ea" stroke="#0c6b4d" stroke-width="2"/>
-                <path d="M18 24h28" stroke="#0c6b4d" stroke-width="2" stroke-linecap="round"/>
-                <rect x="18" y="30" width="12" height="12" rx="3" fill="#0c6b4d" opacity="0.2"/>
-                <circle cx="44" cy="44" r="11" fill="#0c6b4d"/>
-                <path d="M39 44l3.5 3.5L49 40" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
+              <div class="phone-row">
+                <div>
+                  <strong>Rahul S. (Sample)</strong>
+                  <small>Sent UTR · ₹1,499 · Check Soundbox</small>
+                </div>
+                <button class="phone-action-chip" type="button" id="heroApproveBtn">Approve</button>
+              </div>
+              <div class="phone-row">
+                <div>
+                  <strong>Priya V. (Sample)</strong>
+                  <small>Udhaar due Friday · ₹500 pending</small>
+                </div>
+                <span class="status-chip chip-warn">Due</span>
+              </div>
+              <div class="phone-row">
+                <div>
+                  <strong>Amit K. (Sample)</strong>
+                  <small>Ends in 3 days · Hinglish reminder</small>
+                </div>
+                <span class="status-chip chip-ok">WhatsApp</span>
+              </div>
             </div>
-            <ul class="ba-timeline">
-              <li><span class="ba-time">6:45 AM</span><span>1-tap check-in flags expired or due members quietly on the desk screen. Your staff stays polite and consistent with every single person.</span></li>
-              <li><span class="ba-time">11:30 AM</span><span>Direct UPI claims stay <em>Pending</em> until <strong>you</strong> confirm the bank app or Soundbox and tap Approve. Part-payments keep their balance and due date visible.</span></li>
-              <li><span class="ba-time">6:15 PM</span><span>One glance at Today's Drawer shows Cash vs Direct UPI vs Online separately — no personal-phone confusion, no guessing.</span></li>
-              <li><span class="ba-time">9:00 PM</span><span>Polite Hinglish reminders already went out via <code>wa.me</code> (or Official Meta API on Auto/Online). You close the gym knowing every rupee accounted for.</span></li>
-            </ul>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Ownership Architecture Visual Flow -->
-    <section class="section arch-section" id="architecture">
-      <div class="container">
-        <div class="section-head reveal">
-          <span class="eyebrow">How Your Money &amp; Data Move</span>
-          <h2>Zero middleman between your member and your bank</h2>
-          <p>Unlike rented SaaS portals that sit between you and your own gym's ledger, PukkaDesk runs inside accounts registered in your name.</p>
-        </div>
-
-        <div class="arch-flow reveal">
-          <div class="arch-node">
-            <div class="arch-icon">
-              <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
-                <rect x="13" y="6" width="22" height="36" rx="4" stroke="#0c6b4d" stroke-width="2.2" fill="#e3f0ea"/>
-                <path d="M20 12h8M24 36h.01" stroke="#0c6b4d" stroke-width="2.2" stroke-linecap="round"/>
-                <path d="M19 23l5-5 5 5M24 18v11" stroke="#0c6b4d" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </div>
-            <h3>1. Member Scans Your QR</h3>
-            <p>Pays directly to your gym's UPI ID or hands cash at the counter. <strong>0% gateway cut.</strong></p>
-          </div>
-
-          <div class="arch-connector" aria-hidden="true">
-            <svg viewBox="0 0 80 24" fill="none">
-              <path d="M4 12h72" stroke="#d8cfc0" stroke-width="2" stroke-dasharray="5 5"/>
-              <circle class="flow-dot" cx="12" cy="12" r="4" fill="#0c6b4d"/>
-            </svg>
-          </div>
-
-          <div class="arch-node arch-node-highlight">
-            <div class="arch-icon">
-              <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
-                <path d="M24 6l14 6v11c0 9.5-6 16.5-14 19-8-2.5-14-9.5-14-19V12l14-6Z" fill="#f6ebd4" stroke="#b88938" stroke-width="2.2"/>
-                <path d="M18 24l4 4 8-8" stroke="#8e6622" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </div>
-            <h3>2. Soundbox &amp; UTR Guard</h3>
-            <p>Claim stays <em>Pending</em> and blocks duplicate UTR screenshots until <strong>you</strong> tap Approve.</p>
-          </div>
-
-          <div class="arch-connector" aria-hidden="true">
-            <svg viewBox="0 0 80 24" fill="none">
-              <path d="M4 12h72" stroke="#d8cfc0" stroke-width="2" stroke-dasharray="5 5"/>
-              <circle class="flow-dot flow-dot-delay" cx="12" cy="12" r="4" fill="#b88938"/>
-            </svg>
-          </div>
-
-          <div class="arch-node">
-            <div class="arch-icon">
-              <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
-                <rect x="8" y="10" width="32" height="28" rx="5" fill="#e3f0ea" stroke="#0c6b4d" stroke-width="2.2"/>
-                <path d="M15 20h18M15 27h11" stroke="#0c6b4d" stroke-width="2.2" stroke-linecap="round"/>
-                <circle cx="35" cy="31" r="6" fill="#0c6b4d"/>
-                <path d="M33 31h4M35 29v4" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>
-              </svg>
-            </div>
-            <h3>3. Stored in Your Account</h3>
-            <p>Lives inside your own Google Sheet or Cloudflare Free DB. Export CSV/JSON anytime.</p>
+            <p class="phone-caption">Tap <strong>Approve</strong> above — made-up sample preview only.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Pain Points -->
+    <!-- Quick Facts Strip -->
+    <section class="strip-dark" aria-label="Key facts">
+      <div class="container strip-grid">
+        <div class="strip-stat">
+          <strong>₹1,999+</strong>
+          <span>One-time setup options</span>
+        </div>
+        <div class="strip-stat">
+          <strong>0%</strong>
+          <span>Fee on Direct UPI &amp; Cash</span>
+        </div>
+        <div class="strip-stat">
+          <strong>₹0/mo</strong>
+          <span>Free hosting option (Sheet &amp; Core)</span>
+        </div>
+        <div class="strip-stat">
+          <strong>100%</strong>
+          <span>Data stays in your own account</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 Pain Points -->
     <section class="section section-paper" id="problems">
       <div class="container">
         <div class="section-head reveal">
-          <span class="eyebrow">Where Cash Actually Leaks</span>
-          <h2>5 quiet problems that eat profit in local gyms every month</h2>
-          <p>None of these look dramatic on a single Tuesday. Stacked over 12 months, they cost more than good equipment.</p>
+          <span class="eyebrow eyebrow-rust">Sound Familiar?</span>
+          <h2>4 ways local gyms lose money every month without noticing</h2>
+          <p>A blue diary, personal WhatsApp, and memory work at 40 members. At 150+, fees quietly leak every week.</p>
         </div>
 
-        <div class="pain-grid">
-          <article class="pain-card reveal">
-            <div class="pain-head">
-              <span class="pain-num">01 · AWKWARDNESS</span>
-              <svg class="pain-svg" viewBox="0 0 36 36" fill="none" aria-hidden="true">
-                <circle cx="18" cy="18" r="14" stroke="#0c6b4d" stroke-width="2"/>
-                <path d="M18 10v8l5 3" stroke="#0c6b4d" stroke-width="2" stroke-linecap="round"/>
-              </svg>
-            </div>
-            <h3>Renewal chasing gets postponed</h3>
-            <p>When staff have to improvise reminders, good regulars slip 5–10 days past expiry before anyone asks. Every delayed renewal shrinks your real monthly margin.</p>
+        <div class="grid-4">
+          <article class="card reveal">
+            <span class="pain-num">01 · CHASING FEES</span>
+            <h3>Awkward fee chasing at 9 PM</h3>
+            <p>Asking regulars <em>"bhaiya fees kab doge?"</em> feels awkward, so reminders slip 5–10 days. When staff leaves, all follow-up notes walk out with them.</p>
           </article>
-
-          <article class="pain-card reveal">
-            <div class="pain-head">
-              <span class="pain-num">02 · UDHAAR</span>
-              <svg class="pain-svg" viewBox="0 0 36 36" fill="none" aria-hidden="true">
-                <rect x="7" y="6" width="22" height="24" rx="3" stroke="#b88938" stroke-width="2"/>
-                <path d="M13 13h10M13 19h7M13 25h5" stroke="#b88938" stroke-width="2" stroke-linecap="round"/>
-              </svg>
-            </div>
-            <h3>Part-payments disappear into notebooks</h3>
-            <p><em>"₹500 abhi, ₹1,000 Friday ko"</em> and verbal friend discounts never show up on a tally. By month-end nobody knows who actually owes what.</p>
+          <article class="card reveal">
+            <span class="pain-num">02 · FAKE SCREENSHOTS</span>
+            <h3>Edited or repeated UPI screenshots</h3>
+            <p>In morning rush, one old screenshot looks real. Every Direct UPI claim waits as <strong>Pending</strong> and blocks repeated UTR numbers until you confirm your Soundbox or bank app.</p>
           </article>
-
-          <article class="pain-card reveal">
-            <div class="pain-head">
-              <span class="pain-num">03 · SILENT CHURN</span>
-              <svg class="pain-svg" viewBox="0 0 36 36" fill="none" aria-hidden="true">
-                <path d="M6 24l7-7 5 4 12-11" stroke="#9b3a2b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                <path d="M24 10h6v6" stroke="#9b3a2b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </div>
-            <h3>Peak crowding &amp; quiet drop-offs</h3>
-            <p>Members rarely quit in a loud argument. They stop coming for 10–14 days, lose the habit, and quietly join somewhere else before renewal day.</p>
+          <article class="card reveal">
+            <span class="pain-num">03 · FORGOTTEN RENEWALS</span>
+            <h3>Half-paid <em>udhaar</em> disappears</h3>
+            <p><em>"₹500 abhi, ₹1,000 Monday ko"</em> stays scribbled in a margin. Here every pending balance, promised date, and discount note stays visible in one place.</p>
           </article>
-
-          <article class="pain-card reveal">
-            <div class="pain-head">
-              <span class="pain-num">04 · TURNOVER</span>
-              <svg class="pain-svg" viewBox="0 0 36 36" fill="none" aria-hidden="true">
-                <rect x="10" y="5" width="16" height="26" rx="3" stroke="#0c6b4d" stroke-width="2"/>
-                <path d="M22 18h9M28 15l3 3-3 3" stroke="#9b3a2b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </div>
-            <h3>When staff leaves, context walks out</h3>
-            <p>If member chats, fee promises, and payment screenshots live on one receptionist's personal phone, every staff change resets your desk from zero.</p>
-          </article>
-
-          <article class="pain-card pain-card-wide reveal">
-            <div class="pain-head">
-              <span class="pain-num">05 · SOFTWARE RENT</span>
-              <svg class="pain-svg" viewBox="0 0 36 36" fill="none" aria-hidden="true">
-                <rect x="7" y="15" width="22" height="15" rx="3" stroke="#9b3a2b" stroke-width="2"/>
-                <path d="M12 15v-4a6 6 0 0 1 12 0v4" stroke="#9b3a2b" stroke-width="2"/>
-                <circle cx="18" cy="22" r="2" fill="#9b3a2b"/>
-              </svg>
-            </div>
-            <h3>₹20,000+/yr SaaS + 18% GST with zero Input Tax Credit</h3>
-            <p>Because standard Indian gym services (SAC 999723) sit under the 5% GST slab without Input Tax Credit, high annual software bills + 18% GST are a pure cash drain year after year — even when your business keeps growing.</p>
+          <article class="card reveal">
+            <span class="pain-num">04 · QUIET DROP-OFFS</span>
+            <h3>Members go <em>gayab</em> silently</h3>
+            <p>Regulars rarely argue before quitting — they stop coming for 10–14 days and join nearby. Daily check-ins record each member's last visit so staff can follow up early.</p>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- Interactive Product Showcase -->
+    <!-- How It Works -->
+    <section class="section" id="how">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">How It Works Daily</span>
+          <h2>Money goes straight to your bank. No middleman.</h2>
+        </div>
+
+        <div class="grid-3">
+          <article class="card flow-step reveal">
+            <span class="step-badge">1</span>
+            <h3>Member pays your QR or cash</h3>
+            <p>Same gym UPI ID, same Soundbox, same counter cash — <strong>0% fee</strong>. Member can submit their UTR on your gym page, or staff enters it at the counter.</p>
+          </article>
+          <article class="card flow-step reveal">
+            <span class="step-badge">2</span>
+            <h3>You check Soundbox &amp; tap Approve</h3>
+            <p>Membership does <strong>not</strong> renew from a screenshot. Claims stay Pending until the owner or manager verifies the bank credit and taps Approve.</p>
+          </article>
+          <article class="card flow-step reveal">
+            <span class="step-badge">3</span>
+            <h3>Saved in your own account</h3>
+            <p>Members, payments, and <em>udhaar</em> stay inside your own free Google or private cloud account. Open it from Chrome on any Android phone and download Excel/CSV backups anytime.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Product Lineup Summary -->
+    <section class="section section-paper" id="products">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow eyebrow-amber">Honest Lineup · Under ₹7k Best Pick</span>
+          <h2>One Sheet kit. One App with 3 setup plans.</h2>
+          <p><strong>Core, Auto, and Online all run the exact same PukkaDesk App.</strong> You pay extra only for the extra setup work to connect automated WhatsApp or online card/UPI links. Every paid add-on starts <strong>OFF</strong> unless you ask for it.</p>
+        </div>
+
+        <div class="grid-4">
+          <article class="plan-card reveal">
+            <div>
+              <span class="eyebrow">Google Sheet</span>
+              <h3 class="mt-1">PukkaDesk Sheet</h3>
+              <div class="plan-price">₹1,999 <small>once</small></div>
+              <p class="plan-meta">₹0/mo hosting · 50–250 members</p>
+              <ul class="check-list">
+                <li>Auto expiry dates &amp; due list</li>
+                <li>1-tap WhatsApp reminder sidebar (desktop browser*)</li>
+                <li>Hindi, Hinglish &amp; English templates</li>
+              </ul>
+            </div>
+            <a class="btn btn-outline btn-sm btn-block" href="./products/sheet.html">View Sheet Details</a>
+          </article>
+
+          <article class="plan-card is-featured reveal">
+            <div>
+              <span class="eyebrow">App Plan · Best Under ₹7k</span>
+              <h3 class="mt-1">Core</h3>
+              <div class="plan-price">₹5,999 <small>once</small></div>
+              <p class="plan-meta">₹0/mo free cloud tier* · 100–350 members</p>
+              <ul class="check-list">
+                <li>Direct UPI + repeated UTR block</li>
+                <li><em>Udhaar</em> ledger &amp; evening Cash/UPI tally</li>
+                <li>Staff permission locks, check-in &amp; ladies batch</li>
+                <li>1-tap WhatsApp links from your own phone</li>
+              </ul>
+            </div>
+            <a class="btn btn-primary btn-sm btn-block" href="./products/core.html">View Core Details</a>
+          </article>
+
+          <article class="plan-card reveal">
+            <div>
+              <span class="eyebrow eyebrow-amber">App Plan · +Auto WhatsApp</span>
+              <h3 class="mt-1">Auto</h3>
+              <div class="plan-price">₹7,999 <small>once</small></div>
+              <p class="plan-meta">+ Meta msg charges &amp; SIM* · 150–500 members</p>
+              <ul class="check-list">
+                <li>Everything in Core</li>
+                <li>Automatic 10 AM WhatsApp reminders (up to 60/day)</li>
+                <li>24/7 WhatsApp bot for plans, UTR &amp; STOP</li>
+                <li>Official Meta setup included</li>
+              </ul>
+            </div>
+            <a class="btn btn-outline btn-sm btn-block" href="./products/auto.html">View Auto Details</a>
+          </article>
+
+          <article class="plan-card reveal">
+            <div>
+              <span class="eyebrow eyebrow-amber">App Plan · +Online Links</span>
+              <h3 class="mt-1">Online</h3>
+              <div class="plan-price">₹8,999 <small>once</small></div>
+              <p class="plan-meta">+ Meta + Razorpay 2.36% online* · 200–500 members</p>
+              <ul class="check-list">
+                <li>Everything in Auto</li>
+                <li>Online card/UPI payment links (Razorpay)</li>
+                <li>Cash &amp; Direct UPI still stay 0% fee</li>
+                <li>Draft policy pages ready for KYC review</li>
+              </ul>
+            </div>
+            <a class="btn btn-outline btn-sm btn-block" href="./products/online.html">View Online Details</a>
+          </article>
+        </div>
+
+        <div class="callout callout-emerald mt-3 reveal">
+          <strong>Small gym with ₹7,000 max budget?</strong> Start with <strong>Core (₹5,999 once)</strong> — zero monthly bills, no Meta KYC, no separate SIM, and works on your Android phone browser. <em>(*On Sheet, the custom reminder sidebar works only in a desktop/laptop browser, not the Android Sheets app.)</em>
+        </div>
+
+        <div class="callout callout-amber mt-2 reveal">
+          <strong>Need 2+ branches in one login?</strong> <strong>PukkaDesk Pro</strong> (multi-branch / managed server) is <strong>not yet available</strong>. Today, each branch needs its own separate App setup. <a href="./products.html" style="text-decoration:underline;font-weight:700;">Compare all plans &amp; gaps →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Demo Desk -->
     <section class="section section-dark" id="demo">
       <div class="container">
         <div class="section-head reveal">
-          <span class="eyebrow eyebrow-dark">Interactive Preview · Try Clicking Actions</span>
-          <h2>Test-drive the actual desk screens right here</h2>
-          <p>Every view below uses invented sample data. Click <strong>Approve UPI</strong> or <strong>Mark Present</strong> in the tables to see how fast your front desk moves.</p>
+          <span class="eyebrow eyebrow-dark">Made-Up Sample Data · Try Tapping</span>
+          <h2>See how the desk looks during a busy gym day</h2>
+          <p>Every name and rupee figure below is <strong>made-up sample data</strong>. Scroll the tabs sideways on your phone to check every screen.</p>
         </div>
 
-        <div class="demo-tabs" role="tablist" aria-label="PukkaDesk demo screens">
-          <button class="demo-tab is-active" type="button" role="tab" aria-selected="true" data-demo-tab="drawer">Today's Drawer Tally</button>
-          <button class="demo-tab" type="button" role="tab" aria-selected="false" data-demo-tab="checkin">1-Tap Check-In</button>
-          <button class="demo-tab" type="button" role="tab" aria-selected="false" data-demo-tab="reminders">Due Reminders (wa.me)</button>
-          <button class="demo-tab" type="button" role="tab" aria-selected="false" data-demo-tab="dues">Dues (Udhaar)</button>
-          <button class="demo-tab" type="button" role="tab" aria-selected="false" data-demo-tab="classes">Classes &amp; Ladies Slot</button>
-          <button class="demo-tab" type="button" role="tab" aria-selected="false" data-demo-tab="analytics">Anonymized Analytics</button>
+        <div class="demo-tabs" role="tablist" aria-label="PukkaDesk App demo screens">
+          <button class="demo-tab is-active" type="button" role="tab" aria-selected="true" data-demo-tab="drawer">Today's Hisaab</button>
+          <button class="demo-tab" type="button" role="tab" aria-selected="false" data-demo-tab="checkin">Check-In</button>
+          <button class="demo-tab" type="button" role="tab" aria-selected="false" data-demo-tab="reminders">Reminders</button>
+          <button class="demo-tab" type="button" role="tab" aria-selected="false" data-demo-tab="dues">Udhaar Ledger</button>
+          <button class="demo-tab" type="button" role="tab" aria-selected="false" data-demo-tab="classes">Ladies Batch</button>
+          <button class="demo-tab" type="button" role="tab" aria-selected="false" data-demo-tab="roles">Staff Locks</button>
         </div>
 
         <div class="demo-shell reveal">
           <div class="demo-topbar">
-            <span id="demoScreenTitle">Today's Drawer Tally — Evening Closing View</span>
-            <span class="demo-pill">INTERACTIVE DEMO · SYNTHETIC DATA</span>
+            <span id="demoScreenTitle">Today's Closing Hisaab — Cash vs Direct UPI</span>
+            <span class="sample-tag">MADE-UP SAMPLE DATA</span>
           </div>
 
-          <!-- Tab 1: Drawer -->
           <div class="demo-panel" data-demo-panel="drawer" role="tabpanel">
-            <div class="demo-kpis">
-              <div class="kpi-box kpi-box-good"><span class="kpi-label">Cash Collected</span><strong class="kpi-val">₹6,400</strong></div>
-              <div class="kpi-box kpi-box-good"><span class="kpi-label">Direct UPI (Verified)</span><strong class="kpi-val" id="demoUpiTotal">₹9,997</strong></div>
-              <div class="kpi-box"><span class="kpi-label">Online Link (Optional)</span><strong class="kpi-val">₹1,499</strong></div>
-              <div class="kpi-box kpi-box-warn"><span class="kpi-label">Pending UPI Checks</span><strong class="kpi-val" id="demoPendingCount">1</strong></div>
+            <div class="kpi-row">
+              <div class="kpi-box"><span>Cash Collected</span><strong>₹6,400</strong></div>
+              <div class="kpi-box"><span>Direct UPI Verified</span><strong id="demoUpiTotal">₹9,997</strong></div>
+              <div class="kpi-box"><span>Online Link (only on Online)</span><strong>₹1,499</strong></div>
+              <div class="kpi-box"><span>Pending UPI Checks</span><strong id="demoPendingCount">1</strong></div>
             </div>
             <div class="table-scroll">
               <table class="data-table">
                 <thead>
-                  <tr><th>Time</th><th>Member (Sample)</th><th>Method</th><th>Amount</th><th>Status / Action</th></tr>
+                  <tr><th>Time</th><th>Member</th><th>Mode</th><th>Amount</th><th>Action</th></tr>
                 </thead>
                 <tbody>
-                  <tr><td>07:18 AM</td><td>Sample Member A</td><td>Direct UPI</td><td>₹3,999</td><td><span class="status-chip chip-ok">Verified</span></td></tr>
-                  <tr><td>08:04 AM</td><td>Sample Member B</td><td>Cash</td><td>₹1,499</td><td><span class="status-chip chip-ok">Logged</span></td></tr>
+                  <tr><td>07:18 AM</td><td>Vikram R. (Sample)</td><td>Direct UPI</td><td>₹3,999</td><td><span class="status-chip chip-ok">Verified</span></td></tr>
+                  <tr><td>08:04 AM</td><td>Neha G. (Sample)</td><td>Cash</td><td>₹1,499</td><td><span class="status-chip chip-ok">Logged</span></td></tr>
                   <tr>
                     <td>06:12 PM</td>
-                    <td>Sample Member C</td>
+                    <td>Rahul S. (Sample)</td>
                     <td>Direct UPI</td>
                     <td>₹1,499</td>
-                    <td>
-                      <button class="demo-action-btn" type="button" id="demoApproveBtn" data-amount="1499">
-                        Check Soundbox → Approve
-                      </button>
-                    </td>
+                    <td><button class="demo-action-btn" type="button" id="demoApproveBtn">Check Soundbox → Approve</button></td>
                   </tr>
                 </tbody>
               </table>
             </div>
-            <p class="demo-footnote">Owner-only approval ensures no membership extends until bank/Soundbox credit is checked. Separate totals make 9 PM drawer closing quick.</p>
+            <p class="demo-note">Shows a plain-text receipt summary on screen/WhatsApp (printable 5% GST tax invoice is not built yet).</p>
           </div>
 
-          <!-- Tab 2: Check-In -->
           <div class="demo-panel hidden" data-demo-panel="checkin" role="tabpanel">
             <div class="table-scroll">
               <table class="data-table">
                 <thead>
-                  <tr><th>Member (Sample)</th><th>Slot</th><th>Plan Status</th><th>Last Visit</th><th>Desk Action</th></tr>
+                  <tr><th>Member</th><th>Slot</th><th>Status</th><th>Last Visit</th><th>Action</th></tr>
                 </thead>
                 <tbody>
-                  <tr><td>Sample Member D</td><td>6–8 AM</td><td><span class="status-chip chip-ok">Active · 19d left</span></td><td>Yesterday</td><td><span class="status-chip chip-ok">Marked present ✓</span></td></tr>
-                  <tr><td>Sample Member E</td><td>6–8 AM</td><td><span class="status-chip chip-warn">Due in 2 days</span></td><td>2 days ago</td><td><button class="demo-action-btn" type="button" data-checkin-btn>Tap to Check-In</button></td></tr>
-                  <tr><td>Sample Member F</td><td>7–9 PM</td><td><span class="status-chip chip-bad">Expired · 4d ago</span></td><td>4 days ago</td><td><button class="demo-action-btn demo-action-warn" type="button" data-checkin-btn>Flagged · Collect Fee</button></td></tr>
+                  <tr><td>Anjali M. (Sample)</td><td>6–8 AM</td><td><span class="status-chip chip-ok">Active · 19d left</span></td><td>Yesterday</td><td><span class="status-chip chip-ok">Marked present ✓</span></td></tr>
+                  <tr><td>Rohit P. (Sample)</td><td>6–8 AM</td><td><span class="status-chip chip-warn">Due in 2 days</span></td><td>2 days ago</td><td><button class="demo-action-btn" type="button" data-checkin-btn>Tap Check-In</button></td></tr>
+                  <tr><td>Suresh T. (Sample)</td><td>7–9 PM</td><td><span class="status-chip chip-bad">Expired · 4d ago</span></td><td>14 days ago</td><td><button class="demo-action-btn demo-action-warn" type="button" data-checkin-btn>Flag · Fees Pending</button></td></tr>
                 </tbody>
               </table>
             </div>
-            <p class="demo-footnote">Fast tap-to-mark desk workflow — helps spot 14-day drop-off risk without buying expensive biometric hardware first.</p>
+            <p class="demo-note">Tap check-in or scan a QR card on the phone. Note: automated comeback ("win-back") campaigns start OFF until turned on during setup.</p>
           </div>
 
-          <!-- Tab 3: Reminders -->
           <div class="demo-panel hidden" data-demo-panel="reminders" role="tabpanel">
             <div class="table-scroll">
               <table class="data-table">
                 <thead>
-                  <tr><th>Member (Sample)</th><th>Expiry</th><th>Language</th><th>Consent / Stop</th><th>Action</th></tr>
+                  <tr><th>Member</th><th>Expiry</th><th>Language</th><th>Opt-Out</th><th>Preview</th></tr>
                 </thead>
                 <tbody>
-                  <tr><td>Sample Member G</td><td>In 3 days</td><td>Hinglish</td><td><span class="status-chip chip-ok">Active</span></td><td><button class="demo-action-btn" type="button" data-wa-lang="hinglish">Preview Hinglish ↗</button></td></tr>
-                  <tr><td>Sample Member H</td><td>Today</td><td>Hindi</td><td><span class="status-chip chip-ok">Active</span></td><td><button class="demo-action-btn" type="button" data-wa-lang="hindi">Preview Hindi ↗</button></td></tr>
-                  <tr><td>Sample Member I</td><td>Expired 2d ago</td><td>English</td><td><span class="status-chip chip-bad">STOP honored</span></td><td>Hidden from queue</td></tr>
+                  <tr><td>Amit K. (Sample)</td><td>In 3 days</td><td>Hinglish</td><td><span class="status-chip chip-ok">Active</span></td><td><button class="demo-action-btn" type="button" data-wa-lang="hinglish">Hinglish</button></td></tr>
+                  <tr><td>Kavita S. (Sample)</td><td>Today</td><td>Hindi</td><td><span class="status-chip chip-ok">Active</span></td><td><button class="demo-action-btn" type="button" data-wa-lang="hindi">Hindi</button></td></tr>
+                  <tr><td>Deepak B. (Sample)</td><td>Expired 2d</td><td>English</td><td><span class="status-chip chip-bad">STOP honoured</span></td><td>Skipped</td></tr>
                 </tbody>
               </table>
             </div>
             <div class="wa-preview" id="demoWaPreview">Hi [Name]! Friendly reminder — aapka Quarterly plan 3 din mein expire ho raha hai.
 Seedhe gym ke UPI par pay karke UTR bhej dein, ya desk par mil lein.
-Renewal reminders band karne ke liye STOP reply karein.</div>
-            <p class="demo-footnote">Manual <code>wa.me</code> costs ₹0/mo and needs zero unofficial bots. Official Meta Cloud API automation is available on Auto &amp; Online tiers.</p>
+Reminders band karne ke liye STOP reply karein.</div>
+            <p class="demo-note">On Sheet &amp; Core, tapping opens your own WhatsApp with the message pre-typed — <strong>you press Send</strong> (no automatic bulk blast).</p>
           </div>
 
-          <!-- Tab 4: Dues -->
           <div class="demo-panel hidden" data-demo-panel="dues" role="tabpanel">
-            <div class="demo-kpis">
-              <div class="kpi-box kpi-box-warn"><span class="kpi-label">Open Udhaar Balance</span><strong class="kpi-val">₹4,500</strong></div>
-              <div class="kpi-box"><span class="kpi-label">Members w/ Balance</span><strong class="kpi-val">3</strong></div>
-              <div class="kpi-box kpi-box-good"><span class="kpi-label">Paid So Far</span><strong class="kpi-val">₹6,997</strong></div>
-              <div class="kpi-box"><span class="kpi-label">Discount Reasons Logged</span><strong class="kpi-val">100%</strong></div>
+            <div class="kpi-row">
+              <div class="kpi-box"><span>Total Udhaar</span><strong>₹2,498</strong></div>
+              <div class="kpi-box"><span>Members Pending</span><strong>2</strong></div>
+              <div class="kpi-box"><span>Paid So Far</span><strong>₹3,000</strong></div>
+              <div class="kpi-box"><span>Discount Note</span><strong>Saved</strong></div>
             </div>
             <div class="table-scroll">
               <table class="data-table">
                 <thead>
-                  <tr><th>Member (Sample)</th><th>Plan Price</th><th>Paid</th><th>Balance Due</th><th>Due Date / Note</th></tr>
+                  <tr><th>Member</th><th>Plan Price</th><th>Paid</th><th>Pending</th><th>Note / Due Date</th></tr>
                 </thead>
                 <tbody>
-                  <tr><td>Sample Member J</td><td>₹3,999</td><td>₹2,000</td><td><strong>₹1,999</strong></td><td>Fri · 1st installment</td></tr>
-                  <tr><td>Sample Member K</td><td>₹1,499</td><td>₹1,000</td><td><strong>₹499</strong></td><td>Mon · Student discount noted</td></tr>
+                  <tr><td>Manish D. (Sample)</td><td>₹3,999</td><td>₹2,000</td><td><strong>₹1,999</strong></td><td>Due Fri · Installment</td></tr>
+                  <tr><td>Priya V. (Sample)</td><td>₹1,499</td><td>₹1,000</td><td><strong>₹499</strong></td><td>Due Mon · Student note</td></tr>
                 </tbody>
               </table>
             </div>
-            <p class="demo-footnote">Every partial payment keeps the exact plan snapshot, discount reason, amount received, and promised balance date in one ledger.</p>
+            <p class="demo-note">Included in App (Core, Auto, Online). Not included in Sheet.</p>
           </div>
 
-          <!-- Tab 5: Classes & Ladies Slot -->
           <div class="demo-panel hidden" data-demo-panel="classes" role="tabpanel">
             <div class="table-scroll">
               <table class="data-table">
                 <thead>
-                  <tr><th>Batch / Class</th><th>Timing</th><th>Assigned Coach</th><th>Booked / Cap</th><th>Status</th></tr>
+                  <tr><th>Batch</th><th>Timing</th><th>Trainer</th><th>Seats</th><th>Type</th></tr>
                 </thead>
                 <tbody>
-                  <tr><td>Ladies-Only Strength Slot</td><td>11:00 AM – 12:30 PM</td><td>Coach Ananya (Sample)</td><td>14 / 20</td><td><span class="status-chip chip-ok">6 spots open</span></td></tr>
-                  <tr><td>Morning Cross-Training</td><td>07:00 AM – 08:00 AM</td><td>Coach Vikram (Sample)</td><td>18 / 18</td><td><span class="status-chip chip-warn">Full</span></td></tr>
-                  <tr><td>Evening Mobility &amp; Core</td><td>07:30 PM – 08:15 PM</td><td>Coach Neha (Sample)</td><td>9 / 15</td><td><span class="status-chip chip-ok">6 spots open</span></td></tr>
+                  <tr><td>Ladies-Only Strength</td><td>11:00 AM – 12:30 PM</td><td>Coach Ananya (Sample)</td><td>14 / 20</td><td><span class="status-chip chip-ok">Ladies Only</span></td></tr>
+                  <tr><td>Morning General</td><td>07:00 AM – 08:00 AM</td><td>Coach Vikram (Sample)</td><td>18 / 18</td><td><span class="status-chip chip-warn">Full</span></td></tr>
                 </tbody>
               </table>
             </div>
-            <p class="demo-footnote">Keep group classes, trainers, and dedicated ladies-only hours clearly organized so peak-hour crowding stays predictable.</p>
+            <p class="demo-note">Organizes general, ladies-only, PT slots, and group batches with automatic seat limits.</p>
           </div>
 
-          <!-- Tab 6: Anonymized Analytics -->
-          <div class="demo-panel hidden" data-demo-panel="analytics" role="tabpanel">
-            <p class="demo-footnote"><strong>Aggregated &amp; anonymized — zero member names or phone numbers displayed.</strong> (Optional Phase 3 add-on flag, default OFF.)</p>
-            <div class="bar-row"><span>Absent 0–6 days (Active)</span><progress value="142" max="180"></progress><strong>142</strong></div>
-            <div class="bar-row"><span>Absent 7–13 days (Watch)</span><progress value="24" max="180"></progress><strong>24</strong></div>
-            <div class="bar-row"><span>Absent 14–29 days (At Risk)</span><progress value="14" max="180"></progress><strong>14</strong></div>
-            <div class="bar-row"><span>Absent 30+ days (Dormant)</span><progress value="9" max="180"></progress><strong>9</strong></div>
-            <p class="demo-footnote">Shows counts, peak-hour check-in totals, plan mix, and monthly revenue trends strictly at an aggregate level.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Cost of Doing Nothing Calculator -->
-    <section class="section section-paper" id="calculator">
-      <div class="container">
-        <div class="section-head reveal">
-          <span class="eyebrow">Your Numbers · Zero Fluff</span>
-          <h2>The "Cost of Doing Nothing" Calculator</h2>
-          <p>Slide to match your own gym. We compute a conservative estimate of annual cash sitting on the table using only the inputs you choose.</p>
-        </div>
-
-        <div class="calc-grid">
-          <div class="calc-card reveal">
-            <div class="slider-field">
-              <div class="slider-head">
-                <label for="calcMembers">Active members</label>
-                <output id="outMembers" for="calcMembers">200</output>
-              </div>
-              <input id="calcMembers" type="range" min="40" max="800" step="10" value="200" />
+          <div class="demo-panel hidden" data-demo-panel="roles" role="tabpanel">
+            <div class="table-scroll">
+              <table class="data-table">
+                <thead>
+                  <tr><th>Role</th><th>What They Can Do</th><th>Blocked From</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td><strong>Owner</strong></td><td>Full access: settings, staff accounts, backups, member removal</td><td>—</td></tr>
+                  <tr><td><strong>Manager</strong></td><td>Members, fees, UPI approve, classes, leads, reports (if ON)</td><td>Full backups, CSV export, settings, staff logins</td></tr>
+                  <tr><td><strong>Receptionist</strong></td><td>Add member, take cash/udhaar, check-in, bookings, reminders</td><td>UPI approve, CSV export, backups, delete, UPI ID edit</td></tr>
+                  <tr><td><strong>Trainer</strong></td><td>Check-in attendance, class bookings, workout notes</td><td>All rupee (₹) figures, exports, settings</td></tr>
+                </tbody>
+              </table>
             </div>
-
-            <div class="slider-field">
-              <div class="slider-head">
-                <label for="calcFee">Average monthly fee (₹)</label>
-                <output id="outFee" for="calcFee">₹1,500</output>
-              </div>
-              <input id="calcFee" type="range" min="500" max="6000" step="100" value="1500" />
-            </div>
-
-            <div class="slider-field">
-              <div class="slider-head">
-                <label for="calcDelayPct">Delayed / missed renewals per month (%)</label>
-                <output id="outDelayPct" for="calcDelayPct">4%</output>
-              </div>
-              <input id="calcDelayPct" type="range" min="1" max="15" step="0.5" value="4" />
-            </div>
-
-            <div class="slider-field">
-              <div class="slider-head">
-                <label for="calcDues">Uncollected dues / verbal discounts per month (₹)</label>
-                <output id="outDues" for="calcDues">₹3,000</output>
-              </div>
-              <input id="calcDues" type="range" min="0" max="25000" step="500" value="3000" />
-            </div>
-
-            <div class="slider-field">
-              <div class="slider-head">
-                <label for="calcSaas">Current software rent per year (₹, incl. GST)</label>
-                <output id="outSaas" for="calcSaas">₹20,000</output>
-              </div>
-              <input id="calcSaas" type="range" min="0" max="60000" step="1000" value="20000" />
-            </div>
-          </div>
-
-          <div class="calc-output reveal" aria-live="polite">
-            <span class="eyebrow eyebrow-dark">Estimated Annual Cash Left on the Table</span>
-            <div class="calc-hero-num" id="calcAnnualTotal">₹2,00,000</div>
-            <p id="calcMonthlyNote">Roughly ₹16,667 / month across renewals, dues &amp; software rent.</p>
-
-            <div class="calc-breakdown">
-              <div class="calc-line"><span>Delayed / missed renewals / yr</span><strong id="outRenewalLeak">₹1,44,000</strong></div>
-              <div class="calc-line"><span>Uncollected dues &amp; slips / yr</span><strong id="outDuesLeak">₹36,000</strong></div>
-              <div class="calc-line"><span>Annual software rent paid</span><strong id="outSaasLeak">₹20,000</strong></div>
-            </div>
-
-            <div class="payback-grid">
-              <div class="payback-box">Sheet (₹1,999 once)<strong id="pbSheet">2 renewals</strong></div>
-              <div class="payback-box">Core ⭐ (₹5,999 once)<strong id="pbCore">4 renewals</strong></div>
-              <div class="payback-box">Auto (₹7,999 once)<strong id="pbAuto">6 renewals</strong></div>
-              <div class="payback-box">Online (₹8,999 once)<strong id="pbOnline">6 renewals</strong></div>
-            </div>
-
-            <p class="calc-disclaimer">
-              Illustrative math calculated directly from your inputs — <strong>not promised earnings or a guarantee</strong>. Actual results depend on your gym's follow-up discipline, pricing, and local retention. Auto/Online pass-through Meta &amp; SIM costs are separate (see pricing below).
-            </p>
+            <p class="demo-note">Stops staff from walking away with your member list or editing your gym's UPI ID.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Side-by-Side Comparison -->
-    <section class="section" id="compare">
+    <!-- One-Time vs Recurring Costs -->
+    <section class="section" id="costs">
       <div class="container">
         <div class="section-head reveal">
-          <span class="eyebrow eyebrow-brass">Honest Comparison</span>
-          <h2>Paper register vs. Rented SaaS vs. PukkaDesk</h2>
-          <p>See exactly where PukkaDesk sits so you can decide in 30 seconds.</p>
+          <span class="eyebrow eyebrow-amber">Official Rates Checked Dec 29, 2026</span>
+          <h2>One-time setup vs. monthly costs — zero hidden charges</h2>
+          <p>Any monthly/per-message cost is paid straight by you to Meta, Razorpay, or your hosting provider. We take 0% cut.</p>
         </div>
 
-        <div class="compare-wrap reveal">
-          <table class="compare-table">
+        <div class="table-scroll reveal">
+          <table class="light-table">
             <thead>
               <tr>
-                <th>What Matters at 9 PM</th>
-                <th>Blue Diary / Excel</th>
-                <th>Typical ₹20k/yr SaaS</th>
-                <th class="col-pukka">PukkaDesk (Core)</th>
+                <th>Plan</th>
+                <th>One-Time Setup</th>
+                <th>Recurring Third-Party Cost (Direct)</th>
+                <th>Best Fit</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td>Annual software rent</td>
-                <td>₹0 (manual work)</td>
-                <td>₹20,000+ / yr + 18% GST</td>
-                <td class="col-pukka"><strong>₹0 / yr</strong> (₹5,999 once)</td>
+                <td><strong>PukkaDesk Sheet</strong></td>
+                <td>₹1,999 once</td>
+                <td>₹0/mo (your own Google account)</td>
+                <td>50–250 members, laptop-friendly</td>
               </tr>
               <tr>
-                <td>Direct UPI 0% fee + UTR guard</td>
-                <td>Scroll personal chats</td>
-                <td>Often pushes paid gateway</td>
-                <td class="col-pukka"><strong>0% fee + duplicate-UTR block</strong></td>
+                <td><strong>App — Core</strong></td>
+                <td>₹5,999 once</td>
+                <td>₹0/mo inside free private cloud tier*</td>
+                <td>100–350 members, Android phone</td>
               </tr>
               <tr>
-                <td>Who owns the member database?</td>
-                <td>You (fragile file)</td>
-                <td>Vendor's server</td>
-                <td class="col-pukka"><strong>Your own Cloudflare / Google account</strong></td>
+                <td><strong>App — Auto</strong></td>
+                <td>₹7,999 once</td>
+                <td>Meta Utility: ₹0.1150 + 18% GST (~₹0.1357/msg)<br />Separate SIM: ~₹150–₹250/mo</td>
+                <td>Wants auto 10 AM WhatsApp reminders</td>
               </tr>
               <tr>
-                <td>WhatsApp ban safety</td>
-                <td>Manual typing</td>
-                <td>Some use risky QR bots</td>
-                <td class="col-pukka"><strong>wa.me or Official Meta API only</strong></td>
-              </tr>
-              <tr>
-                <td>Part-payment (udhaar) tracking</td>
-                <td>Lost in margins</td>
-                <td>Varies by plan</td>
-                <td class="col-pukka"><strong>Built-in balance &amp; discount log</strong></td>
+                <td><strong>App — Online</strong></td>
+                <td>₹8,999 once</td>
+                <td>Meta + SIM above, plus Razorpay Standard:<br />2% + 18% GST = <strong>2.36%</strong> per online payment (₹0 AMC)</td>
+                <td>Wants online card/UPI links</td>
               </tr>
             </tbody>
           </table>
         </div>
+        <p class="text-sm muted mt-2">
+          *<strong>What the free private cloud tier covers (checked Dec 29, 2026):</strong> easily handles normal daily check-ins, fee entries, and reminders for a 160–500 member gym without monthly rent. If the daily free quota ever maxes out, queries pause until <strong>5:30 AM IST</strong> the next morning.
+        </p>
+
+        <details class="tech-drawer reveal">
+          <summary>For tech / developer check: exact official limits &amp; rate-card notes</summary>
+          <ul>
+            <li><strong>Meta WhatsApp Business API (India +91, excl. 18% GST):</strong> Utility ₹0.1150/msg, Authentication ₹0.1150/msg, Marketing ₹0.8631/msg (~₹1.02 incl. GST), Service replies first 1,000/mo free then ₹0.1150 + GST.</li>
+            <li><strong>Razorpay Standard (India):</strong> 2% + 18% GST = 2.36% domestic UPI/cards/netbanking; corporate cards 2.15% + GST; international up to 3% + GST; ₹0 setup &amp; ₹0 AMC.</li>
+            <li><strong>Cloudflare Free Tier:</strong> 100,000 Worker req/day (10 ms CPU), D1 500 MB/db (5 GB total), 5M rows read/day, 100k rows written/day, 7-day Time Travel recovery (resets 00:00 UTC = 5:30 AM IST).</li>
+            <li>Rates change — always re-verify official Meta, Razorpay, and Cloudflare pricing before going live.</li>
+          </ul>
+        </details>
       </div>
     </section>
 
-    <!-- Pricing Tiers -->
-    <section class="section section-paper" id="pricing">
+    <!-- Calculator -->
+    <section class="section section-paper" id="calculator">
       <div class="container">
         <div class="section-head reveal">
-          <span class="eyebrow eyebrow-brass">Honest One-Time Setup · Zero Forced Lock-In</span>
-          <h2>Simple plans — pick only what your gym actually uses</h2>
-          <p>Hosting stays inside your own free account on Sheet/Core/Auto/Online. Optional AMCs are strictly optional, not hidden subscriptions.</p>
+          <span class="eyebrow">Simple Arithmetic Only</span>
+          <h2>Quick check: what delayed fees cost your gym in a year</h2>
+          <p>Move the sliders to match your own gym — <strong>illustrative math only, not a promised saving or income.</strong></p>
         </div>
 
-        <div class="pricing-grid">
-          <article class="price-card reveal">
-            <div>
-              <h3>Sheet</h3>
-              <div class="price-amount">₹1,999</div>
-              <p class="price-sub">Once · ₹0/mo (Google Sheets)</p>
-              <ul class="price-list">
-                <li>50–250 members, Excel-friendly</li>
-                <li>Auto expiry formulas &amp; due list</li>
-                <li><code>wa.me</code> Hinglish reminders (₹0)</li>
-                <li>You own the Sheet forever</li>
-              </ul>
+        <div class="grid-2">
+          <div class="calc-card reveal">
+            <div class="slider-field">
+              <div class="slider-head"><label for="calcMembers">Active members</label><output id="outMembers" for="calcMembers">160</output></div>
+              <input id="calcMembers" type="range" min="40" max="800" step="10" value="160" />
             </div>
-            <button class="btn btn-outline btn-sm btn-block" type="button" data-pick-plan="Sheet (₹1,999 once)">Select Sheet</button>
-          </article>
-
-          <article class="price-card price-card-best reveal">
-            <div>
-              <span class="best-badge">★ Best Value</span>
-              <h3>Core</h3>
-              <div class="price-amount">₹5,999</div>
-              <p class="price-sub">Once · ₹0/yr default · opt. ₹3,999/yr AMC</p>
-              <ul class="price-list">
-                <li>Branded site + member status lookup</li>
-                <li>Direct UPI (0% fee) + duplicate-UTR guard</li>
-                <li>Free migration: first 150 messy rows</li>
-                <li>Cloudflare Free account you own</li>
-              </ul>
+            <div class="slider-field">
+              <div class="slider-head"><label for="calcFee">Average monthly fee (₹)</label><output id="outFee" for="calcFee">₹1,200</output></div>
+              <input id="calcFee" type="range" min="500" max="5000" step="100" value="1200" />
             </div>
-            <button class="btn btn-primary btn-sm btn-block btn-shimmer" type="button" data-pick-plan="Core — BEST VALUE (₹5,999 once)">Choose Core</button>
-          </article>
-
-          <article class="price-card reveal">
-            <div>
-              <h3>Auto</h3>
-              <div class="price-amount">₹7,999</div>
-              <p class="price-sub">Once · opt. ₹7,999/yr AMC</p>
-              <ul class="price-list">
-                <li>Everything in Core + 150-row migration</li>
-                <li>Official Meta 10 AM auto-reminders</li>
-                <li>Plain-text auto receipts &amp; <code>STOP</code></li>
-                <li>Disclosed: Meta usage + dedicated SIM*</li>
-              </ul>
+            <div class="slider-field">
+              <div class="slider-head"><label for="calcDelayPct">Delayed / missed renewals per month (%)</label><output id="outDelayPct" for="calcDelayPct">4%</output></div>
+              <input id="calcDelayPct" type="range" min="1" max="15" step="0.5" value="4" />
             </div>
-            <button class="btn btn-outline btn-sm btn-block" type="button" data-pick-plan="Auto (₹7,999 once)">Select Auto</button>
-          </article>
-
-          <article class="price-card reveal">
-            <div>
-              <h3>Online</h3>
-              <div class="price-amount">₹8,999</div>
-              <p class="price-sub">Once · opt. ₹11,999/yr AMC</p>
-              <ul class="price-list">
-                <li>Everything in Auto + 150-row migration</li>
-                <li>Optional Razorpay UPI/card links</li>
-                <li>2.36% gateway fee on online links only</li>
-                <li>Cash &amp; Direct UPI stay 0% fee</li>
-              </ul>
+            <div class="slider-field">
+              <div class="slider-head"><label for="calcDues">Pending udhaar / forgotten balances per month (₹)</label><output id="outDues" for="calcDues">₹2,000</output></div>
+              <input id="calcDues" type="range" min="0" max="25000" step="500" value="2000" />
             </div>
-            <button class="btn btn-outline btn-sm btn-block" type="button" data-pick-plan="Online (₹8,999 once)">Select Online</button>
-          </article>
-
-          <article class="price-card reveal">
-            <div>
-              <h3>Pro VPS</h3>
-              <div class="price-amount">₹19,999</div>
-              <p class="price-sub">Setup + ₹2,999/mo managed VPS</p>
-              <ul class="price-list">
-                <li>350–2,000+ members or multi-branch</li>
-                <li>Managed VPS + automated backups</li>
-                <li>Higher reminder volumes &amp; integrations</li>
-                <li>Third-party API costs paid direct</li>
-              </ul>
+            <div class="slider-field">
+              <div class="slider-head"><label for="calcSaas">Current software yearly fee (₹)</label><output id="outSaas" for="calcSaas">₹0</output></div>
+              <input id="calcSaas" type="range" min="0" max="50000" step="1000" value="0" />
             </div>
-            <button class="btn btn-outline btn-sm btn-block" type="button" data-pick-plan="Pro VPS (₹19,999 + ₹2,999/mo)">Select Pro VPS</button>
-          </article>
-        </div>
+          </div>
 
-        <div class="addons-strip reveal">
-          <strong>Optional Phase 3 Add-Ons (switchable per gym, default OFF):</strong>
-          <code>Win-Back WhatsApp</code> (consent-gated, honors <code>STOP</code> &amp; frequency caps; SMS and Email channels are noted for a later release) and <code>Anonymized Analytics</code> (purely aggregate counts, peak hours &amp; trends — no individual member PII shown).
-          <br />
-          <small>*Direct Meta WhatsApp Cloud API requires a number not already used on the regular WhatsApp app (unless onboarded via Coexistence); budget ~₹150–₹250/mo for a dedicated SIM plus Meta utility charges paid directly to Meta.</small>
+          <div class="calc-output reveal" aria-live="polite">
+            <span class="eyebrow eyebrow-dark">Estimated Yearly Leakage (Your Inputs)</span>
+            <div class="calc-big" id="calcAnnualTotal">₹1,16,160</div>
+            <p id="calcMonthlyNote" class="text-sm muted mt-1"></p>
+            <div class="calc-breakdown">
+              <div class="calc-line"><span>Delayed / missed renewals</span><strong id="outRenewalLeak">₹92,160</strong></div>
+              <div class="calc-line"><span>Pending udhaar / balances</span><strong id="outDuesLeak">₹24,000</strong></div>
+              <div class="calc-line"><span>Yearly software fee</span><strong id="outSaasLeak">₹0</strong></div>
+            </div>
+            <div class="payback-grid">
+              <div class="payback-box">Sheet (₹1,999)<strong id="pbSheet">2 renewals</strong></div>
+              <div class="payback-box">Core (₹5,999)<strong id="pbCore">5 renewals</strong></div>
+              <div class="payback-box">Auto (₹7,999)<strong id="pbAuto">7 renewals</strong></div>
+              <div class="payback-box">Online (₹8,999)<strong id="pbOnline">8 renewals</strong></div>
+            </div>
+            <p class="text-sm muted mt-2">Compares one-time setup only. Auto/Online third-party recurring costs are separate.</p>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- Honest Pilot Transparency -->
-    <section class="section" id="proof">
+    <!-- Data Ownership, Backup & Setup -->
+    <section class="section" id="ownership">
       <div class="container">
         <div class="section-head reveal">
-          <span class="eyebrow eyebrow-brass">Zero Fabricated Proof</span>
-          <h2>Founding Pilot Program — Real gyms, never invented quotes</h2>
-          <p>Most software sites invent five-star reviews on day one. We refuse to fake testimonials, borrow logos, or invent recovery percentages. These three slots stay reserved until our founding pilot gyms approve real published proof.</p>
+          <span class="eyebrow">Plain-English Trust</span>
+          <h2>Who owns your data, backups, and setup — no laptop required daily</h2>
         </div>
 
-        <div class="proof-grid">
-          <article class="placeholder-card reveal">
-            <span class="slot-tag">Pilot Slot 01 · Open</span>
-            <strong>Founding Gym Testimonial</strong>
-            <p>Reserved for a verified gym owner quote, locality, and honest feedback after 30 days of live desk use.</p>
+        <div class="grid-3">
+          <article class="card reveal">
+            <h3>1. You own your data</h3>
+            <p>Sheet lives inside <strong>your Google Drive</strong>. App (Core/Auto/Online) lives inside <strong>your own free private cloud account</strong>. Your member list is never mixed with another gym's data, and you can export or leave anytime.</p>
           </article>
-          <article class="placeholder-card reveal">
-            <span class="slot-tag">Pilot Slot 02 · Open</span>
-            <strong>Partner Gym Badge</strong>
-            <p>Reserved for an actual participating gym's approved logo and branch city — never stock icons.</p>
+          <article class="card reveal">
+            <h3>2. Simple backups anytime</h3>
+            <p>On the App, the <strong>owner</strong> downloads Excel-ready CSV sheets (members, payments, requests) and a 1-tap full restore backup file anytime. Plus your free database automatically keeps <strong>7 days of point-in-time recovery</strong>.</p>
           </article>
-          <article class="placeholder-card reveal">
-            <span class="slot-tag">Pilot Slot 03 · Open</span>
-            <strong>Measured 9 PM Tally</strong>
-            <p>Reserved for an audited before/after renewal timing metric published with the owner's consent.</p>
+          <article class="card reveal">
+            <h3>3. Daily use &amp; setup steps</h3>
+            <p><strong>Daily use:</strong> runs smoothly in Chrome on any Android phone (no laptop at the desk).<br /><strong>Your setup part:</strong> bring a free Google account (Sheet) or free cloud account + gym name/plans/UPI ID (Core). Auto also needs Meta Business verification + separate SIM. Online also needs Razorpay KYC + approved legal pages.</p>
           </article>
+        </div>
+
+        <div class="callout callout-emerald mt-3 reveal">
+          <strong>Founding pilot stage (honest status):</strong> We refuse to invent fake 5-star reviews, user counts, or gym logos. Real owner quotes and measured results will be added here only after pilot gyms approve them.
         </div>
       </div>
     </section>
 
-    <!-- Objections / FAQ -->
+    <!-- Honest FAQ -->
     <section class="section section-paper" id="faq">
       <div class="container">
         <div class="section-head reveal">
           <span class="eyebrow">Straight Answers</span>
-          <h2>The honest objections every smart gym owner asks</h2>
+          <h2>Questions smart gym owners ask before paying</h2>
         </div>
 
         <div class="faq-list">
           <details class="faq-item reveal">
-            <summary>Excel / Google Sheets is already free. Why pay?</summary>
-            <p>If your sheet already catches expiring members, blocks duplicate UTR screenshots, logs part-payments cleanly, and keeps staff honest at 9 PM — keep using it. PukkaDesk is only for owners tired of messy formulas, broken rows, and chasing fees by hand.</p>
+            <summary>Will my WhatsApp number get banned?</summary>
+            <p><strong>No software can promise zero risk of a WhatsApp ban.</strong> On Sheet and Core, we never send automated bulk blasts — tapping a reminder simply opens your own WhatsApp chat with the message pre-typed, and <strong>you press Send yourself</strong>. On Auto and Online, we use Meta's Official WhatsApp Business API with STOP opt-outs, though Meta still suspends accounts that spam cold numbers.</p>
           </details>
           <details class="faq-item reveal">
-            <summary>My receptionist handles renewals. Why add software?</summary>
-            <p>Staff change jobs, take leave, and feel awkward reminding regulars. PukkaDesk puts one polite script, one due list, and one clear ledger on the desk so your gym runs smoothly regardless of who is sitting behind the counter.</p>
+            <summary>Do I need a lawyer or Razorpay KYC just to use Core?</summary>
+            <p><strong>No for Razorpay KYC.</strong> Core takes Cash and your existing Soundbox Direct UPI — no online payment gateway needed. The App includes 5 draft policy pages (Privacy, Terms, Refund, Delivery, Contact) with placeholders that <strong>must</strong> be filled and reviewed before enabling Razorpay online checkout or accepting public online submissions.</p>
           </details>
           <details class="faq-item reveal">
-            <summary>I hate monthly software subscriptions.</summary>
-            <p>So do most local gym owners. That is why Sheet (₹1,999 once) and Core (₹5,999 once) run inside your own free account with ₹0/mo software rent and no mandatory AMC.</p>
+            <summary>Do I need a laptop every day to run PukkaDesk?</summary>
+            <p><strong>No on App (Core / Auto / Online).</strong> Use it straight from Chrome on your Android phone (you can pin it to your home screen). On <strong>Sheet</strong>, the custom reminder sidebar works only in a desktop/laptop browser — not the Android Google Sheets app. Exact initial deployment steps (guided walkthrough) are confirmed on WhatsApp.</p>
           </details>
           <details class="faq-item reveal">
-            <summary>What about GymForce Lite at ₹2,999/year?</summary>
-            <p>Fair question. If you specifically want a low-cost packaged mobile app with biometric push and do not care about owning a custom website or your own Cloudflare database, check GymForce Lite too. PukkaDesk wins when you want zero annual rent, direct ownership, and 0% Direct UPI.</p>
+            <summary>Can I get printable 5% GST tax invoices?</summary>
+            <p><strong>Not yet.</strong> The App creates a plain-text receipt summary for WhatsApp/desk copy. Printable GST tax invoices are not built yet, and tax handling should be confirmed with your CA.</p>
           </details>
           <details class="faq-item reveal">
-            <summary>Will my gym's WhatsApp number get banned?</summary>
-            <p>We never use unofficial Chrome/QR/Baileys spam bots. Sheet and Core use human-tapped <code>wa.me</code> links. Auto and Online use only the Official Meta WhatsApp Cloud API with approved templates and <code>STOP</code> opt-outs. Cold spam blasts are prohibited.</p>
+            <summary>I have 2 branches — one login for both?</summary>
+            <p><strong>Not yet.</strong> Each branch currently needs its own separate App setup and database. Multi-branch Pro is not yet available.</p>
           </details>
           <details class="faq-item reveal">
-            <summary>Do I have to give up my existing WhatsApp number?</summary>
-            <p>No. On Sheet and Core you keep using your exact phone as usual. On Auto and Online, most gyms either add a clean dedicated SIM (~₹150–₹250/mo) for automation or ask about Meta Coexistence where eligible.</p>
+            <summary>What about SMS or email comeback messages?</summary>
+            <p><strong>Not built.</strong> Optional comeback (win-back) campaigns support WhatsApp only and start OFF until turned on during setup.</p>
           </details>
           <details class="faq-item reveal">
-            <summary>What stops fake or edited UPI screenshots?</summary>
-            <p>PukkaDesk never auto-renews from an uploaded screenshot or typed UTR. Every Direct UPI claim lands as <em>Pending Verification</em> and blocks duplicate UTRs until you check your own bank app/Soundbox and approve it.</p>
-          </details>
-          <details class="faq-item reveal">
-            <summary>What happens if I stop working with you later?</summary>
-            <p>Nothing breaks and nothing is held hostage. Sheet, Core, Auto, and Online live inside accounts registered to you — plus you can export your member and payment data in CSV/JSON anytime.</p>
+            <summary>Can my receptionist export my member list or change my UPI ID?</summary>
+            <p>On App (Core/Auto/Online), <strong>no</strong>. Receptionists can add members, collect cash/udhaar, mark attendance, and send reminders — they are blocked from CSV exports, full backups, deleting members, approving UPI claims, and editing your UPI ID. (Sheet has no staff role locks.)</p>
           </details>
         </div>
       </div>
     </section>
 
-    <!-- Quote Builder & CTA -->
-    <section class="section section-dark" id="quote">
+    <!-- WhatsApp Walkthrough Request (Main CTA) -->
+    <section class="section section-dark" id="walkthrough">
       <div class="container">
         <div class="section-head reveal">
-          <span class="eyebrow eyebrow-dark">Ready When You Are</span>
-          <h2>Build a clean WhatsApp walkthrough request in 20 seconds</h2>
-          <p>No hidden form trap and no fake backend submission — this builds a clear message you can copy and send directly to discuss your gym.</p>
+          <span class="eyebrow eyebrow-dark">Main Call to Action · Copy &amp; Send on WhatsApp</span>
+          <h2>Request a WhatsApp walkthrough</h2>
+          <p>No hidden signup form and no spam calls. Fill in 3 lines, copy the message, and send it on WhatsApp so we can walk you through the right plan live.</p>
         </div>
 
-        <div class="quote-grid">
+        <div class="grid-2">
           <form class="calc-card reveal" id="quoteForm" novalidate>
             <div class="form-field">
               <label for="qOwner">Your name</label>
-              <input id="qOwner" type="text" maxlength="80" placeholder="e.g. Rajesh Kumar" />
+              <input id="qOwner" type="text" maxlength="80" placeholder="e.g. Rajesh Verma" />
             </div>
             <div class="form-field">
               <label for="qGym">Gym name</label>
-              <input id="qGym" type="text" maxlength="100" placeholder="e.g. Powerhouse Fitness" />
+              <input id="qGym" type="text" maxlength="100" placeholder="e.g. Shakti Fitness" />
             </div>
             <div class="form-field">
-              <label for="qCity">Area / city</label>
-              <input id="qCity" type="text" maxlength="80" placeholder="e.g. Rohini, Delhi" />
+              <label for="qCity">City / Area</label>
+              <input id="qCity" type="text" maxlength="80" placeholder="e.g. Kanpur / Jaipur" />
             </div>
             <div class="form-field">
               <label for="qMembers">Approx. active members</label>
-              <input id="qMembers" type="number" min="10" max="5000" step="10" value="200" />
+              <input id="qMembers" type="number" min="10" max="5000" step="10" value="160" />
             </div>
             <div class="form-field">
-              <label for="qPlan">Plan to walk through</label>
+              <label for="qPlan">Plan you want to see</label>
               <select id="qPlan">
-                <option value="Sheet (₹1,999 once)">Sheet (₹1,999 once · ₹0/mo)</option>
-                <option value="Core — BEST VALUE (₹5,999 once)" selected>Core — BEST VALUE (₹5,999 once · ₹0/mo)</option>
-                <option value="Auto (₹7,999 once)">Auto (₹7,999 once · Meta + SIM)</option>
-                <option value="Online (₹8,999 once)">Online (₹8,999 once · Razorpay optional)</option>
-                <option value="Pro VPS (₹19,999 + ₹2,999/mo)">Pro VPS (₹19,999 + ₹2,999/mo)</option>
+                <option value="PukkaDesk Sheet (₹1,999 once)" data-plan-key="sheet">PukkaDesk Sheet (₹1,999 once · ₹0/mo)</option>
+                <option value="PukkaDesk App — Core (₹5,999 once)" data-plan-key="core" selected>App — Core (₹5,999 once · ₹0/mo free tier)</option>
+                <option value="PukkaDesk App — Auto (₹7,999 once)" data-plan-key="auto">App — Auto (₹7,999 once · +Meta &amp; SIM)</option>
+                <option value="PukkaDesk App — Online (₹8,999 once)" data-plan-key="online">App — Online (₹8,999 once · +Meta &amp; Razorpay)</option>
               </select>
             </div>
-            <button class="btn btn-primary btn-block btn-shimmer" id="copyQuoteBtn" type="submit">Copy Walkthrough Message</button>
+            <button class="btn btn-primary btn-block" type="submit">Copy WhatsApp Walkthrough Message</button>
           </form>
 
           <div class="quote-box reveal">
-            <span class="eyebrow eyebrow-dark">Message Preview (Client-Side Only)</span>
+            <span class="eyebrow eyebrow-dark">Ready to Copy &amp; Send</span>
             <pre class="quote-preview" id="quotePreview"></pre>
-            <button class="btn btn-outline btn-block" id="resetQuoteBtn" type="button">Reset Fields</button>
+            <button class="btn btn-outline btn-block" id="resetQuoteBtn" type="button">Reset</button>
             <p class="copy-status" id="copyStatus" aria-live="polite"></p>
+            <p class="demo-note">Official WhatsApp number &amp; business contact: <strong>[FILL IN BEFORE LAUNCH]</strong>. Showcase site only — no checkout or tracking scripts.</p>
           </div>
         </div>
       </div>
@@ -842,23 +665,36 @@ Renewal reminders band karne ke liye STOP reply karein.</div>
   </main>
 
   <footer class="site-footer">
-    <div class="container footer-grid">
-      <div>
-        <p><strong>PukkaDesk</strong> — Owner-owned desk systems for local Indian gyms.</p>
-        <p>All demo screens and calculator figures use synthetic or user-entered inputs for illustration only — never guaranteed revenue, savings, or outcomes.</p>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <p><strong>PukkaDesk</strong> — Simple, owner-owned gym fees &amp; renewals desk for local Indian gyms.</p>
+          <p class="mt-1">Business identity &amp; support hours: <strong>[FILL IN BEFORE LAUNCH]</strong>. Showcase site only — no real checkout, no cookies.</p>
+        </div>
+        <div>
+          <p><strong>Products</strong></p>
+          <ul class="footer-links">
+            <li><a href="./products.html">All Products &amp; Comparison</a></li>
+            <li><a href="./products/sheet.html">PukkaDesk Sheet</a></li>
+            <li><a href="./products/core.html">App — Core Plan</a></li>
+            <li><a href="./products/auto.html">App — Auto Plan</a></li>
+            <li><a href="./products/online.html">App — Online Plan</a></li>
+          </ul>
+        </div>
+        <div>
+          <p><strong>Legal &amp; Tax Note</strong></p>
+          <p class="mt-1">Policy pages shipped with the App are <strong>drafts with placeholders</strong>. Have a lawyer/CA fill and review them before public online checkout or Razorpay KYC.</p>
+        </div>
       </div>
-      <div>
-        <p><strong>Legal &amp; Tax Note</strong></p>
-        <p>Any privacy notices, consent lines, Razorpay policy pages, and receipt/tax templates provided with PukkaDesk are <strong>drafts for professional review</strong> by your own legal advisor or Chartered Accountant before live commercial use.</p>
-        <p>© 2026 PukkaDesk · No tracking scripts · No third-party cookies</p>
+      <div class="footer-legal">
+        © 2026 PukkaDesk · Third-party rates checked Dec 29, 2026 (subject to provider changes). All demos use made-up sample data.
       </div>
     </div>
   </footer>
 
-  <!-- Mobile Quick-Action Bar -->
   <div class="mobile-cta-bar" aria-label="Quick actions">
-    <a class="btn btn-outline btn-sm" href="#calculator">Calculator</a>
-    <a class="btn btn-primary btn-sm btn-shimmer" href="#quote">Book Walkthrough</a>
+    <a class="btn btn-outline btn-sm" href="./products.html">All Products</a>
+    <a class="btn btn-primary btn-sm" href="#walkthrough">WhatsApp Demo</a>
   </div>
 
   <script src="./app.js"></script>

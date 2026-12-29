@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PukkaDesk Sheet — ₹1,999 Once (Google Sheets Gym Tracker)</title>
+  <meta name="description" content="Simple Google Sheets tracker for small Indian gyms (50–250 members). Auto expiry dates and Hinglish/Hindi WhatsApp reminders with zero monthly rent." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d1f1b' stroke='%23c57d16' stroke-width='3'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23f3c97c' font-family='Georgia,serif' font-size='36' font-weight='700'%3EP%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <header class="site-header" id="siteHeader">
+    <div class="container nav-wrap">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark" aria-hidden="true">P</span>
+        <span>PukkaDesk</span>
+        <span class="brand-sub">Sheet Edition</span>
+      </a>
+      <nav class="nav-desktop" aria-label="Primary">
+        <a href="../index.html">Home</a>
+        <a href="../products.html" aria-current="page">All Products</a>
+        <a href="./core.html">Core</a>
+        <a href="./auto.html">Auto</a>
+        <a href="./online.html">Online</a>
+      </nav>
+      <a class="btn btn-primary btn-sm nav-cta-desktop" href="../index.html?plan=sheet#walkthrough">WhatsApp Walkthrough</a>
+      <button class="menu-toggle" type="button" id="menuToggle" aria-expanded="false" aria-controls="mobileDrawer">Menu</button>
+    </div>
+    <nav class="mobile-drawer container" id="mobileDrawer" aria-label="Mobile menu">
+      <a href="../index.html">Home</a>
+      <a href="../products.html">All Products</a>
+      <a class="drawer-sub" href="./core.html">→ App: Core (₹5,999)</a>
+      <a class="drawer-sub" href="./auto.html">→ App: Auto (₹7,999)</a>
+      <a class="drawer-sub" href="./online.html">→ App: Online (₹8,999)</a>
+      <a href="../index.html?plan=sheet#walkthrough">Request WhatsApp Walkthrough</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="product-hero">
+      <div class="container product-hero-grid">
+        <div>
+          <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a href="../index.html">Home</a><span>/</span><a href="../products.html">All Products</a><span>/</span><span>Sheet</span>
+          </nav>
+          <span class="eyebrow">Google Sheets Starter Kit · Best with Laptop/PC</span>
+          <h1 class="mt-2">PukkaDesk Sheet</h1>
+          <p class="hero-sub">For small gyms (50–250 members) who want to leave the paper diary behind using a free Google Sheet they already know — zero monthly hosting.</p>
+          <div class="callout callout-amber mt-2">
+            <strong>Android-only owner?</strong> Google Sheets custom reminder sidebars work only on a <strong>desktop/laptop browser</strong>, not inside the Android Sheets mobile app. If you run your gym strictly from a phone, look at <a href="./core.html" style="text-decoration:underline;font-weight:700;">App — Core (₹5,999 once)</a> instead.
+          </div>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="../index.html?plan=sheet#walkthrough">Request Sheet Walkthrough</a>
+            <a class="btn btn-outline" href="../products.html">Compare All Plans</a>
+          </div>
+        </div>
+        <aside class="price-box" aria-label="Cost summary">
+          <span class="eyebrow eyebrow-dark">One-Time Cost</span>
+          <div class="big">₹1,999</div>
+          <ul>
+            <li><span>Monthly hosting</span><strong>₹0 (your Google account)</strong></li>
+            <li><span>1-tap WhatsApp links</span><strong>₹0</strong></li>
+            <li><span>Optional Meta send button</span><strong>₹0.1150 + 18% GST/msg*</strong></li>
+            <li><span>Staff permission locks</span><strong>Not included</strong></li>
+          </ul>
+          <a class="btn btn-primary btn-block" href="../index.html?plan=sheet#walkthrough">Copy WhatsApp Request</a>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section section-paper">
+      <div class="container grid-2">
+        <article class="card">
+          <span class="eyebrow eyebrow-rust">The Problem</span>
+          <h3>Paper diaries miss expiring members</h3>
+          <p>Flipping through notebook pages wastes time. By the time you notice someone expired 6 days ago, asking for fees feels awkward.</p>
+        </article>
+        <article class="card">
+          <span class="eyebrow">The Solution</span>
+          <h3>One clean sheet with a daily WhatsApp list</h3>
+          <p>Add members in Google Sheets. Built-in formulas flag who is due soon and a sidebar gives you 1-tap Hindi, Hinglish, or English WhatsApp messages.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container grid-2">
+        <div>
+          <h2>What is actually included</h2>
+          <ul class="check-list mt-3">
+            <li><strong>Auto expiry formulas:</strong> calculates days left and marks who is due today (default 7, 3, 1, 0, and -3 days after expiry).</li>
+            <li><strong>Due Reminders Sidebar (₹0):</strong> opens your WhatsApp with the reminder pre-typed — you press Send.</li>
+            <li><strong>Comeback &amp; Offers Sidebar (₹0):</strong> strictly skips anyone without explicit opt-in or who replied STOP, tracked separately from regular renewals.</li>
+            <li><strong>Mark Overdue as Expired:</strong> updates past-due active rows in one click.</li>
+            <li><strong>Optional Meta API send button:</strong> stays off unless you add your own Meta keys (manual button only, no automatic bot).</li>
+          </ul>
+        </div>
+        <div>
+          <h2>Honest limits (don't buy Sheet if you need these)</h2>
+          <ul class="check-list cross-list mt-3">
+            <li>Custom reminder sidebars need a desktop/laptop browser (not Android Sheets app).</li>
+            <li>No gym webpage or Direct UPI claim check.</li>
+            <li>No repeated-UTR fake screenshot protection.</li>
+            <li>No <em>udhaar</em> (part-payment) ledger or evening Cash vs UPI tally.</li>
+            <li>No staff logins — anyone with edit access can export or change rows.</li>
+            <li>No QR check-in, ladies batch bookings, or GST tax invoice.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-paper">
+      <div class="container">
+        <h2>Sample Sheet Layout</h2>
+        <p class="muted mt-1"><span class="sample-tag">MADE-UP SAMPLE DATA</span> Shows your real columns in Google Sheets.</p>
+        <div class="table-scroll mt-3">
+          <table class="light-table">
+            <thead>
+              <tr><th>Phone</th><th>Name</th><th>Plan</th><th>Price</th><th>Expiry</th><th>Status</th><th>Reminders</th><th>Winback_Consent</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>9800000001</td><td>Rahul S. (Sample)</td><td>Quarterly Pro</td><td>3999</td><td>2027-01-01</td><td>active</td><td>on</td><td>no</td></tr>
+              <tr><td>9800000002</td><td>Priya V. (Sample)</td><td>Monthly Basic</td><td>1499</td><td>2026-12-26</td><td>active</td><td>on</td><td>yes</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container grid-2">
+        <article class="card">
+          <h3>Data ownership &amp; backup</h3>
+          <p>Lives inside <strong>your own Google Drive</strong>. You can make a backup copy (<strong>File → Make a copy</strong>) or download as Excel (<code>.xlsx</code> / <code>.csv</code>) anytime.</p>
+        </article>
+        <article class="card">
+          <h3>Setup you must do</h3>
+          <p>Free Gmail/Google account, paste your member list, enter your gym name &amp; UPI ID in the Settings tab, and approve Google's first-time Apps Script permission popup.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-legal">
+        © 2026 PukkaDesk · *Optional Meta Utility rate checked Dec 29, 2026 (₹0.1150 + 18% GST/delivered msg). No tool can promise zero WhatsApp bans.
+      </div>
+    </div>
+  </footer>
+
+  <div class="mobile-cta-bar" aria-label="Quick actions">
+    <a class="btn btn-outline btn-sm" href="../products.html">All Plans</a>
+    <a class="btn btn-primary btn-sm" href="../index.html?plan=sheet#walkthrough">WhatsApp Demo</a>
+  </div>
+  <script src="../app.js"></script>
+</body>
+</html>
