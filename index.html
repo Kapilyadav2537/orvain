@@ -409,7 +409,7 @@ Reminders band karne ke liye STOP reply karein.</div>
                 </tbody>
               </table>
             </div>
-            <p class="demo-note">Tracks general, ladies-only, PT slots, and group batches with automatic seat limits. <em>Honest limit:</em> no gender/batch trainer access lock yet (all trainers can view the basic member list).</p>
+            <p class="demo-note">Tracks general, ladies-only, PT slots, and group batches with automatic seat limits. <em>Honest limit:</em> no gender/batch trainer access lock yet (all trainers see basic member rows with masked last-4 phone).</p>
           </div>
 
           <div class="demo-panel hidden" data-demo-panel="roles" role="tabpanel">
@@ -422,11 +422,11 @@ Reminders band karne ke liye STOP reply karein.</div>
                   <tr><td><strong>Owner</strong></td><td>Full access: settings, staff accounts, backups, member removal</td><td>—</td></tr>
                   <tr><td><strong>Manager</strong></td><td>Members, fees, UPI approve, classes, leads, reports (if ON)</td><td>Full backups, CSV export, settings, staff logins</td></tr>
                   <tr><td><strong>Receptionist</strong></td><td>Add member, take cash/udhaar, check-in, bookings, reminders</td><td>UPI approve, CSV export, backups, delete, UPI ID edit</td></tr>
-                  <tr><td><strong>Trainer</strong></td><td>Check-in attendance, class bookings, workout notes</td><td>Exports, settings, payment approvals (<em>note: current code still returns phone &amp; pending balance due — batch scoping is future work</em>)</td></tr>
+                  <tr><td><strong>Trainer</strong></td><td>Check-in attendance, class bookings, workout notes</td><td>Raw phone (masked last-4 only), rupee (₹) dues amount (<code>dues_open</code> boolean only), exports, settings, approvals</td></tr>
                 </tbody>
               </table>
             </div>
-            <p class="demo-note">Receptionists cannot export your member list or edit your gym's UPI ID. <em>Honest gap:</em> trainer logins currently still see member phone &amp; pending balance due (hiding those is future work).</p>
+            <p class="demo-note">Receptionists cannot export your member list or edit your gym's UPI ID. Trainers receive only masked last-4 phone digits and a yes/no <code>dues_open</code> flag (no full phone, no ₹ amount). <em>Honest gap:</em> no Ladies-Only batch scoping yet.</p>
           </div>
         </div>
       </div>

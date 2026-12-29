@@ -92,7 +92,7 @@
             <li><strong>Direct UPI + repeated UTR block:</strong> member submits UTR on your gym page (or staff enters it at counter); stays Pending until owner/manager approves.</li>
             <li><strong>Udhaar &amp; discount log:</strong> tracks partial payments, pending balance, promised date, and why a discount was given.</li>
             <li><strong>Evening Cash vs UPI Tally:</strong> separate closing totals for Cash and Direct UPI.</li>
-            <li><strong>4 Staff Permission Locks:</strong> Owner, Manager, Receptionist, Trainer — receptionist cannot approve UPI, export CSV, delete, or edit your UPI ID. <em>(Honest note: trainer view currently still receives member phone &amp; pending balance due, with no Ladies-Only batch scoping yet.)</em></li>
+            <li><strong>4 Staff Permission Locks:</strong> Owner, Manager, Receptionist, Trainer — receptionist cannot approve UPI, export CSV, delete, or edit your UPI ID. Trainers receive only <strong>masked last-4 phone digits</strong> and a yes/no <code>dues_open</code> flag (no full phone, no ₹ dues amount).</li>
             <li><strong>Check-In &amp; Ladies Batch:</strong> tap or QR card check-in, trainers, class seat limits (including ladies-only slots).</li>
             <li><strong>Trial Leads &amp; Bulk Import:</strong> move enquiries to active members; upload up to 500 CSV rows at a time.</li>
             <li><strong>1-Tap WhatsApp Reminders:</strong> opens your own WhatsApp with Hinglish/Hindi/English text pre-typed — <strong>you press Send</strong> (no bulk blast).</li>
@@ -111,7 +111,7 @@
           <ul class="check-list cross-list mt-2">
             <li>No printable 5% GST tax invoice (plain-text receipt summary only).</li>
             <li>No 2-branch switcher in one login (1 setup per branch).</li>
-            <li>No gender/batch scoping for trainers (male trainers can still view Ladies-Only basic rows &amp; pending balance).</li>
+            <li>No gender/batch scoping for trainers (all trainers see basic rows for all batches, though phone is masked to last 4 digits and no ₹ amount is shown).</li>
             <li>No biometric / fingerprint door machine sync.</li>
             <li>Member status check uses phone number only (no OTP/PIN yet).</li>
           </ul>
