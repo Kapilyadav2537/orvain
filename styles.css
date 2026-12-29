@@ -148,7 +148,7 @@ code {
   position: sticky;
   top: 0;
   z-index: 50;
-  background: rgba(247, 243, 234, 0.96);
+  background: var(--paper);
   border-bottom: 1px solid var(--line);
   transition: box-shadow 0.2s ease;
 }
@@ -873,36 +873,39 @@ p {
 }
 
 .check-list li {
-  display: flex;
-  align-items: flex-start;
-  gap: 8px;
+  position: relative;
+  display: block;
+  padding-left: 24px;
+  line-height: 1.5;
 }
 
 .check-list li::before {
   content: "✓";
+  position: absolute;
+  left: 0;
+  top: 0;
   color: var(--emerald);
   font-weight: 900;
-  flex-shrink: 0;
 }
 
 .limit-list li::before {
   content: "!";
   color: var(--amber-dark);
   background: var(--amber-tint);
-  width: 18px;
-  height: 18px;
+  width: 17px;
+  height: 17px;
   border-radius: 50%;
   display: grid;
   place-items: center;
-  font-size: 0.72rem;
-  margin-top: 2px;
+  font-size: 0.7rem;
+  top: 2px;
 }
 
 .cross-list li::before {
   content: "×";
   color: var(--rust);
   font-size: 1.05rem;
-  line-height: 1.25;
+  line-height: 1.3;
 }
 
 /* Notice Callouts */

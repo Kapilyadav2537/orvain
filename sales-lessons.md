@@ -46,3 +46,25 @@ Tracks each skeptical buyer simulation round: persona, scores (clarity, trust, v
   6. **P1 — Real product gaps (logged in `FUTURE_WORK.md`):** No printable 5% GST invoice, no batch/gender scoping for trainers (`balance_due`/`phone` exposed to trainer), no member OTP/PIN for status lookup, no >60/day reminder queue, no Razorpay gross/net/convenience-fee toggle, no guided CRM form for the 5 policy pages.
   7. **P2 — Polish:** Added interactive seat-booking in Ladies Batch demo tab, consistent member counts across copy, and kept all 4 product links in sub-page nav bars with `aria-current="page"`.
 - **Fixes applied in Round 2 commit:** Removed `opacity: 0` trap on `.reveal`, fixed trainer privacy copy to match `worker.js:2068`, added 320-member worked cost math + cap-overflow/SIM-tradeoff/KYC-readiness guides, mentioned `10+ day absent` dashboard SQL list, made Ladies Batch demo interactive, restored active plan links in sub-page navs, and updated `FUTURE_WORK.md` + `pukkadesk-app/README.md`.
+
+---
+
+## Round 3 — Multi-Branch Ex-SaaS Gym Owner (~550 members, 2 branches)
+
+- **Need:** Replace ₹25,000/yr + 18% GST locked-in SaaS across 2 branches (320 + 230 members). Demands 1 owner login for both branches, strict staff locks (trainers must NOT see phones or *udhaar*), automated scheduled backups, and clean scaling past 500 members without free-tier pauses.
+- **Scores:** Clarity **7/10** · Trust **5/10** · Visual Appeal **7/10** · Product Fit **4/10**
+- **Verdict:** **NO BUY** *(Honest outcome driven mainly by real missing multi-branch, trainer-isolation, and automated-backup features — NOT softened.)*
+- **What caused the lost sale:**
+  1. **Real product gap (dealbreaker) — No multi-branch single login:** `PukkaDesk Pro` is not yet built. Requires 2 separate deployments, DBs, URLs, and backups (no Pro ETA or upgrade credit defined).
+  2. **Real product gap (dealbreaker) — Trainer role exposes `phone` & `balance_due`:** Even though headline copy said "Stops staff from walking away with your member list", `pukkadesk-app/src/worker.js:2068` still returns `phone` & `balance_due` to trainers with no batch scoping.
+  3. **Real product gap — No automated scheduled offsite backups:** Manual owner downloads + Cloudflare D1 7-day Time Travel (restored via dashboard/CLI) only.
+  4. **Real product gap — Scale & peak-day caps:** Free tier pauses until 5:30 AM IST if hit (`$5/mo` USD paid Cloudflare plan lifts it); Auto cron caps at 60/day; CSV import caps at 500 rows/batch; absent list caps at 100 rows; no printable GST tax invoice.
+  5. **Visual CSS bugs caught:** Semi-transparent `.site-header` allowed scrolled text to bleed behind nav links; `.check-list li` (`display: flex`) broke inline `<strong>`/`<em>` tags into separated columns on `products.html` and `core.html`.
+  6. **Unfilled owner launch placeholders:** Legal identity, WhatsApp number, support SLA, setup GST status, and KYC-rejection refund policy remain `[FILL IN BEFORE LAUNCH]` (kept honest — never fabricated).
+- **Fixes applied in Round 3 commit:**
+  - Made `.site-header` fully opaque (`var(--paper)`) so scrolled text never bleeds behind nav links.
+  - Changed `.check-list li` from `display: flex` to `display: block` with absolute `::before` marker so inline bold/code/link tags wrap naturally across all 6 pages.
+  - Qualified "Staff Locks" copy honestly on `index.html` and `products.html` (receptionist locked; trainer phone/balance hiding is future work).
+  - Clarified 2-branch workaround (e.g. 2× Core = ₹11,998 once), USD billing for Cloudflare `$5/mo` tier, dashboard/CLI Time Travel recovery, and absence of Pro ETA/upgrade credit.
+  - Aligned member-count wording in `pulseflow-sheet-kit/README.md`.
+  - Logged Pro ETA/upgrade credit, 2-branch pricing decision, and update delivery process in `FUTURE_WORK.md`.

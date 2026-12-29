@@ -40,5 +40,7 @@ Items below are **verified missing features** or **owner-supplied placeholders**
 - `[5–7 BUSINESS DAYS]` (duplicate/failed payment refund window)
 - Refund/cancellation policy details (`[AMOUNT OR 0%]`, `[e.g., 7 DAYS]`, `[e.g., 30 DAYS]`, `[X DAYS]`, `[SPECIFY POLICY]`)
 
-## Pricing Flag for Owner Review
+## Pricing & Policy Decisions for Owner Review
 - **Core (₹5,999)**, **Auto (₹7,999)**, and **Online (₹8,999)** all deploy the **exact same `pukkadesk-app` codebase** with flags turned on/off (`flag_meta_wa`, `flag_razorpay`). Confirm whether you want to keep those prices as **setup/configuration tier fees** (clearly labelled as such on the site) or adjust them.
+- **2-branch pricing & Pro upgrade path:** Confirm whether multi-branch owners buying 2× Core/Auto today get a multi-branch discount, an estimated Pro launch timeline, or migration credit when Pro ships.
+- **Self-hosted app updates:** Document how bug fixes/upgrades reach owners after setup (included vs paid AMC / per-ticket).
