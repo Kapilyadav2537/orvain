@@ -176,17 +176,10 @@ code {
 }
 
 .brand-mark {
+  display: block;
   width: 34px;
   height: 34px;
-  border-radius: 9px;
-  background: var(--pine);
-  color: #f3c97c;
-  display: grid;
-  place-items: center;
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 1.2rem;
-  border: 1.5px solid var(--amber);
+  flex: 0 0 34px;
 }
 
 .brand-sub {
