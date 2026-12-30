@@ -1,4 +1,4 @@
-# PukkaDesk — Future Work & Owner Launch Checklist
+# Orvain — Future Work & Owner Launch Checklist
 
 Items below are **verified missing features** or **owner-supplied placeholders** that must NOT be hidden on the sales site.
 
@@ -8,9 +8,9 @@ Items below are **verified missing features** or **owner-supplied placeholders**
 2. **Printable 5% GST tax invoice (SAC 999723)** — `pukkadesk-app` generates plain-text `receipt_text` only.
 3. **SMS and Email win-back channels** — `save_winback_campaign` in `pukkadesk-app` rejects non-WhatsApp channels with HTTP 400.
 4. **Member OTP / PIN for `/api/public/status`** — currently looks up masked status by phone number without member authentication.
-5. **PukkaDesk Pro (managed VPS multi-branch edition)** — `pulseflow-app/` is an early prototype tied to external n8n Cloud + Google Sheets and Render Free cold-start sleep; not ready to sell.
+5. **Orvain Pro (managed VPS multi-branch edition)** — `pulseflow-app/` is an early prototype tied to external n8n Cloud + Google Sheets and Render Free cold-start sleep; not ready to sell.
 6. **Biometric / fingerprint gate integration** — not built in any folder.
-7. **PukkaDesk Sheet limits** — no duplicate-UTR guard, no *udhaar* (part-payment) ledger, no Cash vs UPI drawer tally, no staff role locks, no automatic webhook bot, and Apps Script sidebars work only in desktop/laptop browsers (not the Android Sheets mobile app).
+7. **Orvain Sheet limits** — no duplicate-UTR guard, no *udhaar* (part-payment) ledger, no Cash vs UPI drawer tally, no staff role locks, no automatic webhook bot, and Apps Script sidebars work only in desktop/laptop browsers (not the Android Sheets mobile app).
 8. **Automated offsite backup scheduling** — backups in `pukkadesk-app` are currently manual owner downloads (plus Cloudflare D1 Free 7-day Time Travel).
 9. **Default-ON "Absent 14+ Days" / Win-Back campaigns** — `pukkadesk-app` dashboard SQL computes a 10+ day absent list automatically, but the Win-Back campaigns tab is OFF by default (`flag_winback_campaigns=0`).
 10. **Public printable receipt / slip** — currently plain-text `receipt_text` only (no PDF/print-formatted slip or GST tax invoice).

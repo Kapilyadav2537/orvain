@@ -243,10 +243,10 @@
       var gym = clean(qGym.value, '[Gym Name]');
       var city = clean(qCity.value, '[Area / City]');
       var members = clean(qMembers.value, '160');
-      var plan = clean(qPlan.value, 'PukkaDesk App — Core (₹5,999 once)');
+      var plan = clean(qPlan.value, 'Orvain App — Core (₹5,999 once)');
 
       return [
-        'Namaste! Mujhe PukkaDesk ka WhatsApp walkthrough dekhna hai.',
+        'Namaste! Mujhe Orvain ka WhatsApp walkthrough dekhna hai.',
         '',
         'Name: ' + owner,
         'Gym: ' + gym,
@@ -282,7 +282,7 @@
         qGym.value = '';
         qCity.value = '';
         qMembers.value = '160';
-        qPlan.value = 'PukkaDesk App — Core (₹5,999 once)';
+        qPlan.value = 'Orvain App — Core (₹5,999 once)';
         refreshPreview();
       });
     }

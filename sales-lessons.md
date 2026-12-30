@@ -1,4 +1,4 @@
-# PukkaDesk Sales Lessons Log
+# Orvain Sales Lessons Log
 
 Tracks each skeptical buyer simulation round: persona, scores (clarity, trust, visual appeal, product fit out of 10), BUY / NO BUY verdict, exact objections, real product gaps, and prioritised fixes.
 
@@ -55,7 +55,7 @@ Tracks each skeptical buyer simulation round: persona, scores (clarity, trust, v
 - **Scores:** Clarity **7/10** · Trust **5/10** · Visual Appeal **7/10** · Product Fit **4/10**
 - **Verdict:** **NO BUY** *(Honest outcome driven mainly by real missing multi-branch, trainer-isolation, and automated-backup features — NOT softened.)*
 - **What caused the lost sale:**
-  1. **Real product gap (dealbreaker) — No multi-branch single login:** `PukkaDesk Pro` is not yet built. Requires 2 separate deployments, DBs, URLs, and backups (no Pro ETA or upgrade credit defined).
+  1. **Real product gap (dealbreaker) — No multi-branch single login:** `Orvain Pro` is not yet built. Requires 2 separate deployments, DBs, URLs, and backups (no Pro ETA or upgrade credit defined).
   2. **Real product gap (dealbreaker) — Trainer role exposes `phone` & `balance_due`:** Even though headline copy said "Stops staff from walking away with your member list", `pukkadesk-app/src/worker.js:2068` still returns `phone` & `balance_due` to trainers with no batch scoping.
   3. **Real product gap — No automated scheduled offsite backups:** Manual owner downloads + Cloudflare D1 7-day Time Travel (restored via dashboard/CLI) only.
   4. **Real product gap — Scale & peak-day caps:** Free tier pauses until 5:30 AM IST if hit (`$5/mo` USD paid Cloudflare plan lifts it); Auto cron caps at 60/day; CSV import caps at 500 rows/batch; absent list caps at 100 rows; no printable GST tax invoice.
