@@ -23,6 +23,6 @@ window.SITE = {
   email: 'ka2537ya@gmail.com',        // public support email
   hours: 'Mon-Sat, 10 AM - 7 PM IST',
   gstin: 'Not registered',            // GSTIN, or 'Not registered' (the FAQ says "GST isn't extra" while this is 'Not registered')
-  refund: 'No-Refund',                // your refund terms, one line
+  refund: "payments already made aren't refunded, but your plan keeps running until the end of the month or year you paid for", // your refund terms, one line
   whatsapp: '919013167252'            // country code + number, digits only
 };

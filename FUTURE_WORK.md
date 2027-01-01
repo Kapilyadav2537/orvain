@@ -44,6 +44,6 @@ Items below are **verified missing features** or **owner-supplied placeholders**
 - **Pricing is now ₹499/month or ₹4,999/year** (one plan, WhatsApp reminders included). Free until 1 March 2027 for early gyms, then pay or it's switched off. Pricing choices are set in `owner.js`: 500 reminders/month, gym's own WhatsApp Business number, over-limit reminders wait or go by hand, Meta approval done at onboarding with SIM recharge paid by the gym, Razorpay links on request.
 - **Whose cloud and Meta accounts the app runs in** under a subscription. The site still says "your data stays in an account you own".
 - **First-three-clients discount** was tied to one-time setup; the site keeps the offer with no amount.
-- **Refund terms** under monthly billing (`owner.js` still says `No-Refund`).
+- **Refund terms:** payments already made aren't refunded; the plan runs to the end of the paid month or year.
 - **2-branch pricing & Pro upgrade path:** each branch needs its own plan today.
 - **Self-hosted app updates:** document how bug fixes/upgrades reach owners.
