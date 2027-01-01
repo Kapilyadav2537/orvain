@@ -116,6 +116,26 @@
     el.classList.add('bump');
   }
 
+
+  function initThemeToggle() {
+    var btn = document.getElementById('themeToggle');
+    if (!btn) return;
+    var root = document.documentElement;
+    var meta = document.querySelector('meta[name="theme-color"]');
+    function sync() {
+      var dark = root.getAttribute('data-theme') === 'dark';
+      btn.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');
+      if (meta) meta.setAttribute('content', dark ? '#041120' : '#0b2239');
+    }
+    btn.addEventListener('click', function () {
+      var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      try { localStorage.setItem('orvain-theme', next); } catch (e) { /* ignore */ }
+      sync();
+    });
+    sync();
+  }
+
   function initHeader() {
     var header = document.getElementById('siteHeader');
     var toggle = document.getElementById('menuToggle');
@@ -370,6 +390,7 @@
   applySiteData();
   initMotion();
   initHeader();
+  initThemeToggle();
   initHeroPhone();
   initDemo();
   initCalculator();

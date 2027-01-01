@@ -14,9 +14,7 @@ Everything that may change lives in `owner.js` as `window.SITE`: the product nam
 
 ### Themes
 
-Colours live as tokens in `styles.css`, one `[data-theme]` block per theme (4 light: `pine`, `clean`, `saffron`, `ocean`; 4 dark: `midnight`, `graphite`, `deepsea`, `ember`). `boot.js` applies the saved theme before the page paints and turns on animations (skipped when the phone asks for reduced motion).
-
-`theme-picker.js` and `theme-picker.css` add a temporary "Themes" button for choosing. Once one light and one dark theme are picked, they get replaced by a light/dark toggle and the unused theme blocks are removed.
+Two themes: Ocean (light) and Deep Sea (dark), as colour tokens at the top of `styles.css`. The sun/moon button in the header switches between them and remembers the choice. On a first visit the site follows the phone's light or dark setting. `boot.js` applies the theme before the page paints and turns on animations (skipped when the phone asks for reduced motion).
 
 ### Renaming
 
