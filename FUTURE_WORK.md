@@ -23,7 +23,7 @@ Items below are **verified missing features** or **owner-supplied placeholders**
 ## Legal & Business Placeholders (You Must Fill In Before Launch)
 
 ### Sales site (`pukkadesk`)
-- Walkthrough WhatsApp number supplied: `+91 9013167252` (`wa.me/919013167252` in `app.js`). Confirm the amount of the first-three-client testimonial discount in each quote before payment; no amount was supplied for the site.
+- Walkthrough WhatsApp number supplied: `+91 9013167252` (`whatsapp` in `owner.js`). Confirm the amount of the first-three-client testimonial discount in each quote before payment; no amount was supplied for the site.
 - Business identity, city, support hours, setup-fee GST status (inclusive or +18% GST), post-setup support SLA, and Razorpay KYC-rejection refund/fallback policy (`[FILL IN BEFORE LAUNCH]`).
 - Real founding pilot gym testimonial, approved gym name/city, and audited result (once pilot gyms approve them).
 
@@ -41,6 +41,9 @@ Items below are **verified missing features** or **owner-supplied placeholders**
 - Refund/cancellation policy details (`[AMOUNT OR 0%]`, `[e.g., 7 DAYS]`, `[e.g., 30 DAYS]`, `[X DAYS]`, `[SPECIFY POLICY]`)
 
 ## Pricing & Policy Decisions for Owner Review
-- **Core (₹5,999)**, **Auto (₹7,999)**, and **Online (₹8,999)** all deploy the **exact same `pukkadesk-app` codebase** with flags turned on/off (`flag_meta_wa`, `flag_razorpay`). Confirm whether you want to keep those prices as **setup/configuration tier fees** (clearly labelled as such on the site) or adjust them.
-- **2-branch pricing & Pro upgrade path:** Confirm whether multi-branch owners buying 2× Core/Auto today get a multi-branch discount, an estimated Pro launch timeline, or migration credit when Pro ships.
-- **Self-hosted app updates:** Document how bug fixes/upgrades reach owners after setup (included vs paid AMC / per-ticket).
+- **Pricing is now ₹499/month or ₹4,999/year** (one plan, WhatsApp reminders included). Open choices are the empty fields in `owner.js`: trial length, reminder limit, whose WhatsApp Business number sends reminders, over-limit behaviour, who arranges Meta approval and the SIM, and whether Razorpay online links are offered.
+- **Whose cloud and Meta accounts the app runs in** under a subscription. The site still says "your data stays in an account you own".
+- **First-three-clients discount** was tied to one-time setup; the site keeps the offer with no amount.
+- **Refund terms** under monthly billing (`owner.js` still says `No-Refund`).
+- **2-branch pricing & Pro upgrade path:** each branch needs its own plan today.
+- **Self-hosted app updates:** document how bug fixes/upgrades reach owners.
