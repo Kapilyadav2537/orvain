@@ -4,13 +4,21 @@ Serve this directory with python3 -m http.server 8000 and open http://localhost:
 
 ## Project status
 
-Core (₹5,999), Auto (₹7,999) and Online (₹8,999) use the same `pukkadesk-app`. These one-time prices cover different setup work, not different app builds. Auto adds Meta WhatsApp setup; Online adds Razorpay setup. Meta, Razorpay and SIM charges are separate. Rates on the site are dated Dec 29, 2026.
+Orvain is sold as one plan with every feature: ₹499/month or ₹4,999/year, with automatic WhatsApp renewal reminders included. This replaces the old one-time setup plans (Sheet, Core, Auto, Online). The old plan pages (`products.html`, `products/*.html`) now forward to `pricing.html` so shared links keep working.
 
-The walkthrough form opens `wa.me/919013167252` with a prefilled request. Visitors review it and press Send in WhatsApp. A limited-time setup discount is offered to the first three clients who agree to share an honest testimonial after setup; no amount is advertised because none was supplied. Confirm the discounted quote before payment and publish testimonials only with approval.
+The walkthrough form opens `wa.me/<number from owner.js>` with a prefilled request. Visitors review it and press Send in WhatsApp. A limited-time discount is offered to the first three clients who agree to share an honest testimonial after setup; no amount is advertised because none was supplied. Confirm the discounted quote before payment and publish testimonials only with approval.
 
-Launch details still needed from the owner: legal/owner name, city, support email, support hours, GSTIN (or "not registered"), and refund terms. The site marks these blanks.
+## Site data (`owner.js`)
 
-The app has a trainer dashboard query that returns masked phone digits and a yes/no dues flag. The public member status lookup remains accessible by phone number alone; a member PIN or OTP is still needed for private lookup.
+Everything that may change lives in `owner.js` as `window.SITE`: the product name, both prices, the open pricing choices and the owner/legal details. Any value left as `''` keeps its highlighted `[PLACEHOLDER]` on the page, so it's easy to see what is still undecided. Open choices today: trial length, reminder limit, whose WhatsApp number sends reminders, what happens above the limit, who arranges Meta approval and the SIM, and whether online payment links are offered.
+
+### Renaming
+
+Change `product` in `owner.js`. Every visible name, the browser tab title and the WhatsApp message update from it. Search engines and link previews read the `<title>` and `og:`/`twitter:` tags before scripts run, so also run:
+
+```
+sed -i 's/Orvain/NewName/g' index.html pricing.html products.html products/*.html
+```
 
 ## Development
 

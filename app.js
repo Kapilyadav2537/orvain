@@ -1,28 +1,64 @@
 (function () {
   'use strict';
 
-  var DEMO_TITLES = {
-    drawer: "Today's Closing Hisaab — Cash vs Direct UPI",
-    checkin: '1-Tap Check-In — Spot Pending Fees & Absent Members',
-    reminders: '1-Tap WhatsApp Reminders (Hinglish / Hindi / English)',
-    dues: 'Udhaar (Balance Due) & Discount Notes',
-    classes: 'Ladies Batch & Group Classes',
-    roles: 'Staff Permission Locks (4 Roles)'
-  };
-
-  var WA_SAMPLES = {
-    hinglish:
-      'Hi [Name]! Friendly reminder — aapka Quarterly plan 3 din mein expire ho raha hai.\nSeedhe gym ke UPI par pay karke UTR bhej dein, ya desk par mil lein.\nReminders band karne ke liye STOP reply karein.',
-    hindi:
-      'नमस्ते [Name]! आपका जिम प्लान आज समाप्त हो रहा है।\nकृपया सीधे जिम के UPI पर भुगतान करके UTR भेजें, या डेस्क पर मिलें।\nरिमाइंडर बंद करने के लिए STOP लिखें।'
-  };
+  var SITE = window.SITE || {};
+  var PRODUCT = SITE.product || 'Orvain';
+  var MONTHLY = Number(SITE.priceMonthly) || 499;
+  var YEARLY = Number(SITE.priceYearly) || 4999;
+  var WA_NUMBER = String(SITE.whatsapp || '919013167252').replace(/\D/g, '');
 
   function formatINR(num) {
     return '₹' + Math.round(num).toLocaleString('en-IN');
   }
 
-  function initHeaderAndNav() {
-    var progressBar = document.getElementById('scrollProgress');
+  function waUrl(message) {
+    return 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(message);
+  }
+
+  function defaultWaMessage() {
+    return 'Namaste! Mujhe ' + PRODUCT + ' ka WhatsApp walkthrough dekhna hai.';
+  }
+
+  /* Fill the name, prices and owner details from owner.js into the page. */
+  function applySiteData() {
+    if (PRODUCT !== 'Orvain') {
+      document.title = document.title.split('Orvain').join(PRODUCT);
+    }
+
+    document.querySelectorAll('[data-brand]').forEach(function (el) {
+      el.textContent = PRODUCT;
+    });
+
+    var prices = {
+      monthly: formatINR(MONTHLY),
+      yearly: formatINR(YEARLY),
+      yearlyPerMonth: formatINR(YEARLY / 12),
+      yearlySaving: formatINR(Math.max(0, MONTHLY * 12 - YEARLY)),
+      dailyCost: formatINR(MONTHLY / 30)
+    };
+    document.querySelectorAll('[data-price]').forEach(function (el) {
+      var key = el.getAttribute('data-price');
+      if (prices[key]) el.textContent = prices[key];
+    });
+
+    document.querySelectorAll('[data-site]').forEach(function (el) {
+      var key = el.getAttribute('data-site');
+      var val = SITE[key];
+      if (val === undefined || val === null || String(val).trim() === '') return;
+      el.textContent = key === 'whatsapp' ? '+' + WA_NUMBER.slice(0, 2) + ' ' + WA_NUMBER.slice(2) : String(val);
+      el.classList.remove('ph');
+    });
+
+    document.querySelectorAll('[data-wa]').forEach(function (el) {
+      el.setAttribute('href', waUrl(defaultWaMessage()));
+      el.setAttribute('rel', 'noopener');
+    });
+
+    var yearEl = document.getElementById('footerYear');
+    if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+  }
+
+  function initHeader() {
     var header = document.getElementById('siteHeader');
     var toggle = document.getElementById('menuToggle');
     var drawer = document.getElementById('mobileDrawer');
@@ -42,14 +78,12 @@
       });
     }
 
+    var bar = document.getElementById('mobileCta');
     function onScroll() {
-      var scrollTop = window.scrollY || document.documentElement.scrollTop || 0;
-      var docHeight = document.documentElement.scrollHeight - window.innerHeight;
-      var pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
-      if (progressBar) progressBar.style.width = pct + '%';
-      if (header) header.classList.toggle('is-scrolled', scrollTop > 12);
+      var y = window.scrollY || document.documentElement.scrollTop || 0;
+      if (header) header.classList.toggle('is-scrolled', y > 8);
+      if (bar) bar.classList.toggle('is-visible', y > 420);
     }
-
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
   }
@@ -59,11 +93,7 @@
     var upiEl = document.getElementById('heroUpiVal');
     var pendEl = document.getElementById('heroPendingVal');
     if (!btn || !upiEl || !pendEl) return;
-
-    var done = false;
     btn.addEventListener('click', function () {
-      if (done) return;
-      done = true;
       upiEl.textContent = '₹5,498';
       pendEl.textContent = '0';
       btn.textContent = 'Approved ✓';
@@ -72,7 +102,25 @@
     });
   }
 
-  function initDemoTabs() {
+  var DEMO_TITLES = {
+    drawer: "Today's closing hisaab · Cash vs direct UPI",
+    checkin: 'Check-in · spot pending fees and absent members',
+    reminders: 'WhatsApp reminders · Hinglish, Hindi, English',
+    dues: 'Udhaar (balance due) and discount notes',
+    classes: 'Ladies batch and group classes',
+    roles: 'Staff locks · 4 roles'
+  };
+
+  var WA_SAMPLES = {
+    hinglish:
+      'Hi [Name]! Friendly reminder — aapka Quarterly plan 3 din mein expire ho raha hai.\nSeedhe gym ke UPI par pay karke UTR bhej dein, ya desk par mil lein.\nReminders band karne ke liye STOP reply karein.',
+    hindi:
+      'नमस्ते [Name]! आपका जिम प्लान आज समाप्त हो रहा है।\nकृपया सीधे जिम के UPI पर भुगतान करके UTR भेजें, या डेस्क पर मिलें।\nरिमाइंडर बंद करने के लिए STOP लिखें।',
+    english:
+      'Hi [Name]! Your gym plan ended 2 days ago.\nPay on the gym UPI and send the UTR, or meet us at the desk.\nReply STOP to stop reminders.'
+  };
+
+  function initDemo() {
     var tabs = document.querySelectorAll('[data-demo-tab]');
     var panels = document.querySelectorAll('[data-demo-panel]');
     var titleEl = document.getElementById('demoScreenTitle');
@@ -86,11 +134,9 @@
           t.setAttribute('aria-selected', active ? 'true' : 'false');
         });
         panels.forEach(function (panel) {
-          panel.classList.toggle('hidden', panel.getAttribute('data-demo-panel') !== target);
+          panel.hidden = panel.getAttribute('data-demo-panel') !== target;
         });
-        if (titleEl && DEMO_TITLES[target]) {
-          titleEl.textContent = DEMO_TITLES[target];
-        }
+        if (titleEl && DEMO_TITLES[target]) titleEl.textContent = DEMO_TITLES[target];
       });
     });
 
@@ -98,26 +144,21 @@
     var upiTotalEl = document.getElementById('demoUpiTotal');
     var pendingCountEl = document.getElementById('demoPendingCount');
     if (approveBtn && upiTotalEl && pendingCountEl) {
-      var approved = false;
       approveBtn.addEventListener('click', function () {
-        if (approved) return;
-        approved = true;
         upiTotalEl.textContent = formatINR(9997 + 1499);
         pendingCountEl.textContent = '0';
-        var box = upiTotalEl.closest('.kpi-box');
-        if (box) box.classList.add('flash-ok');
         var chip = document.createElement('span');
-        chip.className = 'status-chip chip-ok';
-        chip.textContent = 'Verified by Owner ✓';
+        chip.className = 'chip chip-ok';
+        chip.textContent = 'Verified by owner ✓';
         approveBtn.replaceWith(chip);
       });
     }
 
     document.querySelectorAll('[data-checkin-btn]').forEach(function (btn) {
       btn.addEventListener('click', function () {
-        var warn = btn.classList.contains('demo-action-warn');
+        var warn = btn.classList.contains('is-warn');
         var chip = document.createElement('span');
-        chip.className = warn ? 'status-chip chip-warn' : 'status-chip chip-ok';
+        chip.className = warn ? 'chip chip-warn' : 'chip chip-ok';
         chip.textContent = warn ? 'Flagged at desk ✓' : 'Marked present ✓';
         btn.replaceWith(chip);
       });
@@ -127,13 +168,10 @@
     document.querySelectorAll('[data-wa-lang]').forEach(function (btn) {
       btn.addEventListener('click', function () {
         var lang = btn.getAttribute('data-wa-lang');
-        if (waPreviewEl && WA_SAMPLES[lang]) {
-          waPreviewEl.textContent = WA_SAMPLES[lang];
-        }
+        if (waPreviewEl && WA_SAMPLES[lang]) waPreviewEl.textContent = WA_SAMPLES[lang];
       });
     });
 
-    // Interactive Ladies Batch seat booking preview
     var bookBtn = document.getElementById('demoBookSeatBtn');
     var seatEl = document.getElementById('demoLadiesSeats');
     if (bookBtn && seatEl) {
@@ -144,166 +182,126 @@
         booked += 1;
         seatEl.textContent = booked + ' / ' + cap;
         if (booked >= cap) {
-          bookBtn.textContent = 'Batch Full (Capped)';
+          bookBtn.textContent = 'Batch full';
           bookBtn.disabled = true;
-          bookBtn.classList.add('demo-action-warn');
         } else {
-          bookBtn.textContent = '+ Book 1 Seat (' + (cap - booked) + ' left)';
+          bookBtn.textContent = '+ Book 1 seat (' + (cap - booked) + ' left)';
         }
       });
     }
   }
 
   function initCalculator() {
-    var elMembers = document.getElementById('calcMembers');
-    var elFee = document.getElementById('calcFee');
-    var elDelayPct = document.getElementById('calcDelayPct');
-    var elDues = document.getElementById('calcDues');
-    var elSaas = document.getElementById('calcSaas');
-    if (!elMembers || !elFee || !elDelayPct || !elDues || !elSaas) return;
+    var ids = ['calcMembers', 'calcFee', 'calcDelayPct', 'calcDues'];
+    var els = ids.map(function (id) { return document.getElementById(id); });
+    if (els.some(function (el) { return !el; })) return;
 
-    function renewalCount(cost, avgFee) {
-      if (avgFee <= 0) return '—';
-      var count = Math.ceil(cost / avgFee);
-      return count + (count === 1 ? ' renewal' : ' renewals');
+    function setText(id, text) {
+      var el = document.getElementById(id);
+      if (el) el.textContent = text;
     }
 
     function update() {
-      var members = Number(elMembers.value) || 0;
-      var fee = Number(elFee.value) || 0;
-      var delayPct = Number(elDelayPct.value) || 0;
-      var duesMonthly = Number(elDues.value) || 0;
-      var saasYearly = Number(elSaas.value) || 0;
+      var members = Number(els[0].value) || 0;
+      var fee = Number(els[1].value) || 0;
+      var delayPct = Number(els[2].value) || 0;
+      var dues = Number(els[3].value) || 0;
 
       var renewalLeakYear = members * fee * (delayPct / 100) * 12;
-      var duesLeakYear = duesMonthly * 12;
-      var totalYear = renewalLeakYear + duesLeakYear + saasYearly;
-      var totalMonth = totalYear / 12;
+      var duesLeakYear = dues * 12;
+      var total = renewalLeakYear + duesLeakYear;
 
-      document.getElementById('outMembers').textContent = String(members);
-      document.getElementById('outFee').textContent = formatINR(fee);
-      document.getElementById('outDelayPct').textContent = delayPct.toFixed(1).replace(/\.0$/, '') + '%';
-      document.getElementById('outDues').textContent = formatINR(duesMonthly);
-      document.getElementById('outSaas').textContent = formatINR(saasYearly);
+      setText('outMembers', String(members));
+      setText('outFee', formatINR(fee));
+      setText('outDelayPct', delayPct.toFixed(1).replace(/\.0$/, '') + '%');
+      setText('outDues', formatINR(dues));
+      setText('calcAnnualTotal', formatINR(total));
+      setText('calcMonthlyNote', 'About ' + formatINR(total / 12) + ' a month, from the numbers you picked.');
+      setText('outRenewalLeak', formatINR(renewalLeakYear));
+      setText('outDuesLeak', formatINR(duesLeakYear));
 
-      document.getElementById('calcAnnualTotal').textContent = formatINR(totalYear);
-      document.getElementById('calcMonthlyNote').textContent =
-        'Approx. ' + formatINR(totalMonth) + ' / month based only on the sliders you picked.';
-      document.getElementById('outRenewalLeak').textContent = formatINR(renewalLeakYear);
-      document.getElementById('outDuesLeak').textContent = formatINR(duesLeakYear);
-      document.getElementById('outSaasLeak').textContent = formatINR(saasYearly);
-
-      document.getElementById('pbSheet').textContent = renewalCount(1999, fee);
-      document.getElementById('pbCore').textContent = renewalCount(5999, fee);
-      document.getElementById('pbAuto').textContent = renewalCount(7999, fee);
-      document.getElementById('pbOnline').textContent = renewalCount(8999, fee);
+      if (fee > 0) {
+        var perMonth = Math.ceil(MONTHLY / fee);
+        var perYear = Math.ceil(YEARLY / fee);
+        setText('pbMonthly', perMonth + (perMonth === 1 ? ' renewal a month' : ' renewals a month'));
+        setText('pbYearly', perYear + (perYear === 1 ? ' renewal a year' : ' renewals a year'));
+      }
     }
 
-    [elMembers, elFee, elDelayPct, elDues, elSaas].forEach(function (input) {
-      input.addEventListener('input', update);
-    });
+    els.forEach(function (el) { el.addEventListener('input', update); });
     update();
   }
 
-  function initQuoteBuilder() {
-    var whatsappNumber = (window.PUKKA_OWNER && window.PUKKA_OWNER.whatsapp) || '919013167252';
-    var waLink = document.getElementById('waLink');
+  function initWalkthroughForm() {
     var form = document.getElementById('quoteForm');
+    var waLink = document.getElementById('waLink');
+    var preview = document.getElementById('quotePreview');
     var qOwner = document.getElementById('qOwner');
     var qGym = document.getElementById('qGym');
     var qCity = document.getElementById('qCity');
     var qMembers = document.getElementById('qMembers');
     var qPlan = document.getElementById('qPlan');
-    var preview = document.getElementById('quotePreview');
-    var resetBtn = document.getElementById('resetQuoteBtn');
+    var qHow = document.getElementById('qHow');
     if (!form || !preview || !qPlan) return;
 
-    try {
-      var params = new URLSearchParams(window.location.search);
-      var preselect = params.get('plan');
-      if (preselect) {
-        for (var i = 0; i < qPlan.options.length; i++) {
-          if (qPlan.options[i].getAttribute('data-plan-key') === preselect) {
-            qPlan.selectedIndex = i;
-            break;
-          }
-        }
-      }
-    } catch (err) {
-      /* ignore URL parsing issues */
-    }
+    var planLabels = {
+      monthly: 'Monthly (' + formatINR(MONTHLY) + '/month)',
+      yearly: 'Yearly (' + formatINR(YEARLY) + '/year)',
+      unsure: 'Not sure yet'
+    };
+    Array.prototype.forEach.call(qPlan.options, function (opt) {
+      if (planLabels[opt.value]) opt.textContent = planLabels[opt.value];
+    });
 
-    function clean(val, fallback) {
-      var trimmed = String(val || '').trim();
-      return trimmed || fallback;
+    try {
+      var pre = new URLSearchParams(window.location.search).get('plan');
+      if (pre && planLabels[pre]) qPlan.value = pre;
+    } catch (err) { /* ignore */ }
+
+    function clean(el, fallback) {
+      var v = el ? String(el.value || '').trim() : '';
+      return v || fallback;
     }
 
     function buildMessage() {
-      var owner = clean(qOwner.value, '[Your Name]');
-      var gym = clean(qGym.value, '[Gym Name]');
-      var city = clean(qCity.value, '[Area / City]');
-      var members = clean(qMembers.value, '160');
-      var plan = clean(qPlan.value, 'Orvain App — Core (₹5,999 once)');
-
       return [
-        'Namaste! Mujhe Orvain ka WhatsApp walkthrough dekhna hai.',
+        defaultWaMessage(),
         '',
-        'Name: ' + owner,
-        'Gym: ' + gym,
-        'City / Area: ' + city,
-        'Active Members (approx): ' + members,
-        'Plan to see: ' + plan,
+        'Name: ' + clean(qOwner, '[Your name]'),
+        'Gym: ' + clean(qGym, '[Gym name]'),
+        'City / Area: ' + clean(qCity, '[Area / City]'),
+        'Active members (approx): ' + clean(qMembers, '160'),
+        'Fees today: ' + clean(qHow, '[Register / WhatsApp / other app]'),
+        'Plan: ' + (planLabels[qPlan.value] || planLabels.unsure),
         '',
-        'Please confirm: one-time cost, recurring third-party costs (if any), what setup I need to do, and whether one of the first three testimonial discount slots is still available.'
+        'Please show me how reminders and fee tracking would work for my gym, and tell me about the free trial and the first-three-clients offer.'
       ].join('\n');
     }
 
-    function refreshPreview() {
+    function refresh() {
       var msg = buildMessage();
       preview.textContent = msg;
-      if (waLink) waLink.href = 'https://wa.me/' + whatsappNumber + '?text=' + encodeURIComponent(msg);
+      if (waLink) waLink.href = waUrl(msg);
     }
 
-    [qOwner, qGym, qCity, qMembers, qPlan].forEach(function (el) {
-      el.addEventListener('input', function () {
-        refreshPreview();
-      });
-      el.addEventListener('change', refreshPreview);
+    [qOwner, qGym, qCity, qMembers, qPlan, qHow].forEach(function (el) {
+      if (!el) return;
+      el.addEventListener('input', refresh);
+      el.addEventListener('change', refresh);
     });
 
     form.addEventListener('submit', function (e) {
       e.preventDefault();
-      if (waLink) waLink.click();
+      if (waLink) window.open(waLink.href, '_blank', 'noopener');
     });
 
-    if (resetBtn) {
-      resetBtn.addEventListener('click', function () {
-        qOwner.value = '';
-        qGym.value = '';
-        qCity.value = '';
-        qMembers.value = '160';
-        qPlan.value = 'Orvain App — Core (₹5,999 once)';
-        refreshPreview();
-      });
-    }
-
-    refreshPreview();
+    refresh();
   }
 
-  function initOwnerDetails() {
-    var owner = window.PUKKA_OWNER || {};
-    document.querySelectorAll('[data-owner]').forEach(function (el) {
-      var key = el.getAttribute('data-owner');
-      var val = owner[key];
-      if (!val) return;
-      el.textContent = key === 'whatsapp' ? '+' + val.slice(0, 2) + ' ' + val.slice(2) : val;
-    });
-  }
-
-  initOwnerDetails();
-  initHeaderAndNav();
+  applySiteData();
+  initHeader();
   initHeroPhone();
-  initDemoTabs();
+  initDemo();
   initCalculator();
-  initQuoteBuilder();
+  initWalkthroughForm();
 })();
