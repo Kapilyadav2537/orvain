@@ -58,6 +58,64 @@
     if (yearEl) yearEl.textContent = String(new Date().getFullYear());
   }
 
+
+  /* Scroll reveal with a small stagger between siblings, and count-up numbers. */
+  function initMotion() {
+    var root = document.documentElement;
+    if (!root.classList.contains('anim')) return;
+
+    var selectors = '.section-head, .card, .feature, .timeline-item, .price-card, .faq details, .demo-tabs, .demo-shell, .calc-output, .callout, .quote-box, .strip-grid > div, .timeline-line';
+    var items = document.querySelectorAll(selectors);
+
+    items.forEach(function (el) {
+      if (el.closest('.hero')) return;
+      el.classList.add('reveal');
+      if (el.classList.contains('price-card') || el.classList.contains('calc-output')) el.classList.add('reveal-zoom');
+      var sibs = Array.prototype.filter.call(el.parentNode.children, function (c) { return c.matches(selectors); });
+      el.style.setProperty('--i', String(Math.min(sibs.indexOf(el), 6)));
+    });
+
+    function countUp(el) {
+      var m = /^(\D*)([\d,]+)(.*)$/.exec(el.textContent);
+      if (!m) return;
+      var target = Number(m[2].replace(/,/g, ''));
+      if (!target) return;
+      var start = null;
+      function step(ts) {
+        if (start === null) start = ts;
+        var p = Math.min(1, (ts - start) / 1100);
+        var eased = 1 - Math.pow(1 - p, 3);
+        el.textContent = m[1] + Math.round(target * eased).toLocaleString('en-IN') + m[3];
+        if (p < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    }
+
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        var el = entry.target;
+        el.classList.add('is-in');
+        var idx = Number(el.style.getPropertyValue('--i')) || 0;
+        setTimeout(function () { el.classList.remove('reveal', 'reveal-zoom', 'is-in'); }, (el.classList.contains('timeline-line') ? 1700 : 800) + idx * 90);
+        if (el.matches('.strip-grid > div')) {
+          var num = el.querySelector('strong');
+          if (num) countUp(num);
+        }
+        io.unobserve(el);
+      });
+    }, { rootMargin: '0px 0px -6% 0px', threshold: 0.08 });
+
+    document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
+  }
+
+  function bump(el) {
+    if (!el) return;
+    el.classList.remove('bump');
+    void el.offsetWidth;
+    el.classList.add('bump');
+  }
+
   function initHeader() {
     var header = document.getElementById('siteHeader');
     var toggle = document.getElementById('menuToggle');
@@ -96,6 +154,8 @@
     btn.addEventListener('click', function () {
       upiEl.textContent = '₹5,498';
       pendEl.textContent = '0';
+      bump(upiEl);
+      bump(pendEl);
       btn.textContent = 'Approved ✓';
       btn.classList.add('is-done');
       btn.disabled = true;
@@ -147,8 +207,11 @@
       approveBtn.addEventListener('click', function () {
         upiTotalEl.textContent = formatINR(9997 + 1499);
         pendingCountEl.textContent = '0';
+        bump(upiTotalEl);
+        bump(pendingCountEl);
         var chip = document.createElement('span');
         chip.className = 'chip chip-ok';
+        chip.className += ' chip-pop';
         chip.textContent = 'Verified by owner ✓';
         approveBtn.replaceWith(chip);
       });
@@ -158,7 +221,7 @@
       btn.addEventListener('click', function () {
         var warn = btn.classList.contains('is-warn');
         var chip = document.createElement('span');
-        chip.className = warn ? 'chip chip-warn' : 'chip chip-ok';
+        chip.className = (warn ? 'chip chip-warn' : 'chip chip-ok') + ' chip-pop';
         chip.textContent = warn ? 'Flagged at desk ✓' : 'Marked present ✓';
         btn.replaceWith(chip);
       });
@@ -168,7 +231,12 @@
     document.querySelectorAll('[data-wa-lang]').forEach(function (btn) {
       btn.addEventListener('click', function () {
         var lang = btn.getAttribute('data-wa-lang');
-        if (waPreviewEl && WA_SAMPLES[lang]) waPreviewEl.textContent = WA_SAMPLES[lang];
+        if (waPreviewEl && WA_SAMPLES[lang]) {
+          waPreviewEl.textContent = WA_SAMPLES[lang];
+          waPreviewEl.classList.remove('pop');
+          void waPreviewEl.offsetWidth;
+          waPreviewEl.classList.add('pop');
+        }
       });
     });
 
@@ -181,6 +249,7 @@
         if (booked >= cap) return;
         booked += 1;
         seatEl.textContent = booked + ' / ' + cap;
+        bump(seatEl);
         if (booked >= cap) {
           bookBtn.textContent = 'Batch full';
           bookBtn.disabled = true;
@@ -299,6 +368,7 @@
   }
 
   applySiteData();
+  initMotion();
   initHeader();
   initHeroPhone();
   initDemo();

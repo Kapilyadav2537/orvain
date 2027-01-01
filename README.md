@@ -12,6 +12,12 @@ The walkthrough form opens `wa.me/<number from owner.js>` with a prefilled reque
 
 Everything that may change lives in `owner.js` as `window.SITE`: the product name, both prices, the open pricing choices and the owner/legal details. Any value left as `''` keeps its highlighted `[PLACEHOLDER]` on the page, so it's easy to see what is still undecided. Open choices today: trial length, reminder limit, whose WhatsApp number sends reminders, what happens above the limit, who arranges Meta approval and the SIM, and whether online payment links are offered.
 
+### Themes
+
+Colours live as tokens in `styles.css`, one `[data-theme]` block per theme (4 light: `pine`, `clean`, `saffron`, `ocean`; 4 dark: `midnight`, `graphite`, `deepsea`, `ember`). `boot.js` applies the saved theme before the page paints and turns on animations (skipped when the phone asks for reduced motion).
+
+`theme-picker.js` and `theme-picker.css` add a temporary "Themes" button for choosing. Once one light and one dark theme are picked, they get replaced by a light/dark toggle and the unused theme blocks are removed.
+
 ### Renaming
 
 Change `product` in `owner.js`. Every visible name, the browser tab title and the WhatsApp message update from it. Search engines and link previews read the `<title>` and `og:`/`twitter:` tags before scripts run, so also run:
