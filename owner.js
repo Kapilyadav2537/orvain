@@ -10,7 +10,7 @@ window.SITE = {
   priceYearly: 4999,          // ₹ per year
 
   // Open pricing choices (leave '' until decided)
-  trialLength: '',            // e.g. '30 days'
+  freeUntil: '1 March 2027',  // early gyms use it free until this date, then pay or it's switched off
   reminderLimit: '',          // reminders included per month, e.g. '500'
   reminderNumber: '',         // whose WhatsApp Business number sends reminders, e.g. "your gym's own" or "Orvain's"
   overLimit: '',              // what happens above the limit, e.g. 'Reminders pause until next month'

@@ -363,7 +363,7 @@
         'Fees today: ' + clean(qHow, '[Register / WhatsApp / other app]'),
         'Plan: ' + (planLabels[qPlan.value] || planLabels.unsure),
         '',
-        'Please show me how reminders and fee tracking would work for my gym, and tell me about the free trial and the first-three-clients offer.'
+        'Please show me how reminders and fee tracking would work for my gym, and tell me about the free offer until ' + (SITE.freeUntil || '1 March 2027') + ' and the first-three-clients offer.'
       ].join('\n');
     }
 
