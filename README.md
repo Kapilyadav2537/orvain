@@ -10,7 +10,7 @@ The walkthrough form opens `wa.me/<number from owner.js>` with a prefilled reque
 
 ## Site data (`owner.js`)
 
-Everything that may change lives in `owner.js` as `window.SITE`: the product name, both prices, the open pricing choices and the owner/legal details. Any value left as `''` keeps its highlighted `[PLACEHOLDER]` on the page, so it's easy to see what is still undecided. Early gyms use it free until 1 March 2027 (`freeUntil`). Open choices today: reminder limit, whose WhatsApp number sends reminders, what happens above the limit, who arranges Meta approval and the SIM, and whether online payment links are offered.
+Everything that may change lives in `owner.js` as `window.SITE`: the product name, both prices, the open pricing choices and the owner/legal details. Any value left as `''` keeps its highlighted `[PLACEHOLDER]` on the page, so it's easy to see what is still undecided. Early gyms use it free until 1 March 2027 (`freeUntil`). Pricing choices (filled Jan 1, 2027): 500 reminders a month from the gym's own WhatsApp Business number; extra reminders wait or go by hand; Meta approval set up during onboarding, SIM recharge paid by the gym; Razorpay links on request.
 
 ### Themes
 
