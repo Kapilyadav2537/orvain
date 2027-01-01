@@ -41,7 +41,7 @@ Items below are **verified missing features** or **owner-supplied placeholders**
 - Refund/cancellation policy details (`[AMOUNT OR 0%]`, `[e.g., 7 DAYS]`, `[e.g., 30 DAYS]`, `[X DAYS]`, `[SPECIFY POLICY]`)
 
 ## Pricing & Policy Decisions for Owner Review
-- **Pricing is now ₹499/month or ₹4,999/year** (one plan, WhatsApp reminders included). Free until 1 March 2027 for early gyms, then pay or it's switched off. Open choices are the empty fields in `owner.js`: reminder limit, whose WhatsApp Business number sends reminders, over-limit behaviour, who arranges Meta approval and the SIM, and whether Razorpay online links are offered.
+- **Pricing is now ₹499/month or ₹4,999/year** (one plan, WhatsApp reminders included). Free until 1 March 2027 for early gyms, then pay or it's switched off. Pricing choices are set in `owner.js`: 500 reminders/month, gym's own WhatsApp Business number, over-limit reminders wait or go by hand, Meta approval done at onboarding with SIM recharge paid by the gym, Razorpay links on request.
 - **Whose cloud and Meta accounts the app runs in** under a subscription. The site still says "your data stays in an account you own".
 - **First-three-clients discount** was tied to one-time setup; the site keeps the offer with no amount.
 - **Refund terms** under monthly billing (`owner.js` still says `No-Refund`).
